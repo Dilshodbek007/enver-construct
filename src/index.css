@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-orange: #ff550d;
+    --color-orange-hover: #e24604;
+    --color-navy: #081826;
+    --color-navy-card: #0c2133;
+    --color-ink: #0a0d12;
+    --color-muted: #5a626b;
+    --color-surface: #f4f5f6;
+    --color-border: #e4e7eb;
+    --font-display: "Inter Tight", "Inter", -apple-system, sans-serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Signature Avelon blueprint architectural grid lines */
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 25% 260px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 30, 45, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 30, 45, 0.045) 1px, transparent 1px);
+  background-size: 25% 260px;
+}
+
+/* Outline stroke typography matching Avelon Behance Slide 05 & 08 */
+.text-outline-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(10, 13, 18, 0.16);
+}
+
+.text-outline-orange {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 85, 13, 0.36);
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.18);
+}
+
+/* Continuous horizontal marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Sharp architectural range input for project estimator */
+input[type="range"].arch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+input[type="range"].arch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #ff550d;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  border-radius: 0;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].arch-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].arch-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #ff550d;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+/* Reveal helper */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
