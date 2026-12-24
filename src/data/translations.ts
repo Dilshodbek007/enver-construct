@@ -1,20 +1,10 @@
-import type {
-  FaqItem,
-  FeatureItem,
-  Lang,
-  PillarTabItem,
-  ProjectItem,
-  ServiceCardItem,
-  TeamMember,
-} from '../types';
+import type { FaqItem, Lang, ProjectItem } from '../types';
 
 export interface LocaleDictionary {
   metaTitle: string;
-  topbar: {
-    hours: string;
-    region: string;
-  };
   nav: {
+    menu: string;
+    home: string;
     projects: string;
     services: string;
     company: string;
@@ -27,51 +17,29 @@ export interface LocaleDictionary {
     titleLine1: string;
     titleLine2: string;
     subtitle: string;
-    statNumber: string;
-    statLabel: string;
     primaryCta: string;
     secondaryCta: string;
-    coords: string;
     scrollHint: string;
-  };
-  marquee: {
-    line1: string;
-    line2: string;
+    process: string;
+    stages: { label: string; title: string; text: string }[];
   };
   about: {
-    eyebrow: string;
-    headline: string;
-    p1: string;
-    p2: string;
-    stats: {
-      val1: string;
-      lbl1: string;
-      val2: string;
-      lbl2: string;
-      val3: string;
-      lbl3: string;
-    };
-    partnersEyebrow: string;
+    name: string;
+    description: string;
+    region: string;
+    location: string;
+    tin: string;
+    director: string;
+    date: string;
+    code: string;
   };
-  servicesDark: {
-    eyebrow: string;
+  services: {
     headline: string;
-    allBtn: string;
-    cards: ServiceCardItem[];
-  };
-  servicesMatrix: {
-    eyebrow: string;
-    headline: string;
-    actionLabel: string;
-    rows: {
-      num: string;
-      title: string;
-      desc: string;
-      image: string;
-      tag: string;
-    }[];
+    action: string;
+    rows: { title: string; desc: string; image: string }[];
   };
   projects: {
+    sample: string;
     eyebrow: string;
     headline: string;
     subtitle: string;
@@ -90,12 +58,6 @@ export interface LocaleDictionary {
     modalSpecs: string;
     modalCta: string;
     items: ProjectItem[];
-  };
-  pillars: {
-    eyebrow: string;
-    headline: string;
-    subtitle: string;
-    tabs: PillarTabItem[];
   };
   calculator: {
     eyebrow: string;
@@ -128,198 +90,113 @@ export interface LocaleDictionary {
     disclaimer: string;
     applyBtn: string;
   };
-  featuresSticky: {
-    eyebrow: string;
-    headline: string;
-    subtitle: string;
-    items: FeatureItem[];
-  };
-  faq: {
-    eyebrow: string;
-    headline: string;
-    items: FaqItem[];
-  };
-  team: {
-    eyebrow: string;
-    headline: string;
-    members: TeamMember[];
-  };
-  ctaBanner: {
-    headline: string;
-    subtext: string;
-    btn: string;
-  };
+  faq: { headline: string; items: FaqItem[] };
   contact: {
-    eyebrow: string;
     headline: string;
     subtitle: string;
-    phoneLabel: string;
-    addressLabel: string;
-    addressValue: string;
-    hoursLabel: string;
-    hoursValue: string;
-    emailLabel: string;
     formName: string;
-    formNamePh: string;
     formPhone: string;
-    formType: string;
     formNote: string;
     formNotePh: string;
-    submitBtn: string;
-    successTitle: string;
-    successBody: string;
-    resetBtn: string;
-    prefillNote: string;
-  };
-  footer: {
-    touchTitle: string;
-    companyTitle: string;
-    servicesTitle: string;
-    companyLinks: { label: string; href: string }[];
-    serviceLinks: string[];
-    copyright: string;
-    watermark: string;
+    prepare: string;
+    sms: string;
+    instructions: string;
+    copy: string;
+    copied: string;
   };
 }
 
 export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
   ru: {
-    metaTitle: 'ENVER — Генподрядная строительная компания полного цикла',
-    topbar: {
-      hours: 'Пн–Сб: 09:00 – 19:00',
-      region: 'Ташкент · Самарканд · Узбекистан',
-    },
+    metaTitle: 'Enver Invest — Строительно-монтажные работы',
     nav: {
+      menu: 'Меню',
+      home: 'Главная',
       projects: 'Проекты',
       services: 'Услуги',
       company: 'Компания',
       calculator: 'Смета',
       contacts: 'Контакты',
-      cta: 'Получить расчёт',
+      cta: 'Связаться',
     },
     hero: {
-      eyebrow: 'от проекта и нулевого цикла до ввода в эксплуатацию',
-      titleLine1: 'НАДЁЖНОЕ СТРОИТЕЛЬСТВО,',
-      titleLine2: 'ЧЁТКИЕ СРОКИ.',
-      subtitle:
-        'ENVER — генеральный подрядчик жилых комплексов, бизнес-центров и промышленных объектов в Узбекистане. Фиксируем сроки в договоре, открываем каждый этап стройки и контролируем материалы собственной лабораторией.',
-      statNumber: '120 000+',
-      statLabel: 'м² монолита и металлоконструкций в работе и сдано',
-      primaryCta: 'Обсудить проект',
-      secondaryCta: 'Смотреть объекты',
-      coords: '41°18′N 69°14′E · ШНК / ГОСТ · ISO 9001:2015',
-      scrollHint: 'ЛИСТАЙТЕ ВНИЗ',
-    },
-    marquee: {
-      line1: 'ВАШЕ ВИДЕНИЕ — НАШЕ СТРОИТЕЛЬСТВО · ТОЧНОСТЬ В КАЖДОМ МИЛЛИМЕТРЕ · ',
-      line2: 'ГЕНПОДРЯД · МОНОЛИТ · BIM-ИНЖИНИРИНГ · ПРОМЫШЛЕННЫЕ ОБЪЕКТЫ · ',
+      eyebrow: 'Строительно-монтажные работы',
+      titleLine1: 'От фундамента',
+      titleLine2: 'до ключей',
+      subtitle: 'Пройдите с Enver Invest все этапы строительства от первого эскиза до готового здания.',
+      primaryCta: 'Проекты',
+      secondaryCta: 'Рассчитать смету',
+      scrollHint: 'Листайте вниз',
+      process: 'Этапы строительства',
+      stages: [
+        {
+          label: 'Проект',
+          title: 'Первый эскиз',
+          text: 'Обсуждаем, кто и как будет пользоваться зданием. Изучаем участок, готовим планировки, смету и график работ.'
+        },
+        {
+          label: 'Фундамент',
+          title: 'Прочное основание',
+          text: 'Подбираем фундамент с учётом грунта и нагрузки. Перед заливкой бетона проверяем армирование и опалубку.'
+        },
+        {
+          label: 'Каркас',
+          title: 'Этаж за этажом',
+          text: 'Последовательно возводим колонны и перекрытия. На каждом этаже проверяем геометрию и прочность бетона.'
+        },
+        {
+          label: 'Фасад',
+          title: 'Облик здания',
+          text: 'Утепляем фасад, устанавливаем остекление. Внутри подключаем электричество, воду и вентиляцию.'
+        },
+        {
+          label: 'Сдача',
+          title: 'Ключи у вас',
+          text: 'Тестируем инженерные системы и благоустраиваем территорию. Вместе осматриваем здание и передаём вам документы и ключи.'
+        }
+      ]
     },
     about: {
-      eyebrow: 'инженерная дисциплина',
-      headline: 'МЫ СТРОИМ НЕ ПРОСТО ЗДАНИЯ — МЫ ЗАКЛАДЫВАЕМ ОПОРУ ГОРОДОВ',
-      p1: 'С 2020 года команда ENVER реализует жилые кварталы, коммерческие здания и логистические терминалы в Ташкенте, Ташкентской области и Самарканде. Каждая стройплощадка подключена к цифровому графику и недельному фотоотчёту.',
-      p2: 'Мы объединяем собственную службу ПТО, парк строительной техники, сертифицированных монолитчиков и жёсткий входной контроль бетона B25–B40 и арматуры А500С по нормам ШНК.',
-      stats: {
-        val1: '46+',
-        lbl1: 'Успешных этапов и корпусов по всему Узбекистану',
-        val2: '99.4%',
-        lbl2: 'Соблюдение договорных сроков сдачи объектов',
-        val3: '240+',
-        lbl3: 'Штатных инженеров, прорабов и монолитчиков',
-      },
-      partnersEyebrow: 'стандарты и технологические партнёры',
+      name: 'ООО «Enver Invest»',
+      description: 'Начинаем с чертежей и осмотра площадки. Согласуем с вами объём работ, материалы и сроки монтажа.',
+      region: 'Регион регистрации',
+      location: 'Самаркандская область, Нарпайский район',
+      tin: 'ИНН',
+      director: 'Руководитель',
+      date: 'Дата регистрации',
+      code: 'ОКЭД'
     },
-    servicesDark: {
-      eyebrow: 'от проектирования до сдачи',
-      headline: 'КОМПЛЕКСНЫЕ ПОДРЯДНЫЕ РЕШЕНИЯ ДЛЯ ЛЮБОГО МАСШТАБА',
-      allBtn: 'Рассчитать объём',
-      cards: [
-        {
-          id: 'gen',
-          num: '01',
-          title: 'ГЕНЕРАЛЬНЫЙ ПОДРЯД',
-          shortDesc:
-            'Полное управление стройплощадкой, субподрядчиками, графиком поставок и вводом объекта в госприёмку.',
-          scope: ['Нулевой цикл и свайное поле', 'Координация всех подрядчиков', 'Исполнительная документация и ГАСН'],
-          metricLabel: 'Контроль сроков',
-          metricValue: '100% по ГПР',
-          image: './images/hero-excavator.jpg',
-        },
-        {
-          id: 'mono',
-          num: '02',
-          title: 'МОНОЛИТ И КАРКАС',
-          shortDesc:
-            'Высокоточное возведение железобетонных каркасов любой этажности с расчётом сейсмостойкости до 9 баллов.',
-          scope: ['Собственная опалубочная система', 'Бетон марок B25–B40', 'Ультразвуковой контроль швов'],
-          metricLabel: 'Темп заливки',
-          metricValue: 'до 3 этажей / мес',
-          image: './images/project-residence.jpg',
-        },
-        {
-          id: 'bim',
-          num: '03',
-          title: 'DESIGN & BIM-ИНЖИНИРИНГ',
-          shortDesc:
-            'Разработка КР/АР и 3D-моделирование в BIM до выхода техники на площадку — исключаем коллизии и перерасход сметы.',
-          scope: ['Revit / Navisworks координация', 'Оптимизация расхода арматуры до 12%', 'Ведомость объёмов работ (ВОР)'],
-          metricLabel: 'Точность сметы',
-          metricValue: '±1.8%',
-          image: './images/hero-engineer.jpg',
-        },
-        {
-          id: 'ind',
-          num: '04',
-          title: 'КОММЕРЦИЯ И ИНДУСТРИЯ',
-          shortDesc:
-            'Строительство бизнес-центров, производственных цехов и складских терминалов класса А из металлоконструкций.',
-          scope: ['Большепролётные фермы и сэндвич-панели', 'Топпинговые промышленные полы', 'Наружные и внутренние сети ОВиК/ЭОМ'],
-          metricLabel: 'Пролёты без опор',
-          metricValue: 'до 36 м',
-          image: './images/steel-frame.jpg',
-        },
-      ],
-    },
-    servicesMatrix: {
-      eyebrow: 'специализация подрядчика',
-      headline: 'КЛЮЧЕВЫЕ НАПРАВЛЕНИЯ СТРОИТЕЛЬНОГО ПРОИЗВОДСТВА',
-      actionLabel: 'Запросить КП',
+    services: {
+      headline: 'Что нужно построить?',
+      action: 'Обсудить работы',
       rows: [
         {
-          num: '01',
-          title: 'ЖИЛЫЕ КОМПЛЕКСЫ ПОД КЛЮЧ',
-          desc: 'Возведение многоэтажных жилых домов от котлована и подземного паркинга до фасадной отделки и благоустройства.',
-          tag: 'B2C / B2B Девелопмент',
-          image: './images/project-residence.jpg',
+          title: 'Площадка и фундамент',
+          desc: 'Обсудим земляные работы, тип фундамента и материалы по чертежам.',
+          image: './images/hero-excavator.jpg'
         },
         {
-          num: '02',
-          title: 'БИЗНЕС-ЦЕНТРЫ И ПЛАЗЫ',
-          desc: 'Современные офисные и торгово-деловые пространства с панорамным остеклением и вентилируемыми фасадами.',
-          tag: 'Коммерческая архитектура',
-          image: './images/project-plaza.jpg',
+          title: 'Железобетонный каркас',
+          desc: 'Рассчитаем объём опалубки, арматуры и бетона для колонн, стен и перекрытий.',
+          image: './images/project-residence.jpg'
         },
         {
-          num: '03',
-          title: 'СКЛАДЫ И ПРОМЫШЛЕННЫЕ ЦЕХА',
-          desc: 'Быстровозводимые металлокаркасные комплексы, логистические хабы и производственные площадки с тяжёлой нагрузкой.',
-          tag: 'Индустриальный подряд',
-          image: './images/steel-frame.jpg',
+          title: 'Металлоконструкции',
+          desc: 'Согласуем порядок монтажа опор, балок и кровельных конструкций.',
+          image: './images/steel-frame.jpg'
         },
         {
-          num: '04',
-          title: 'ФАСАДЫ, КРОВЛЯ И РЕКОНСТРУКЦИЯ',
-          desc: 'Усиление несущих конструкций, замена инженерных магистралей, монтаж навесных фасадных систем и мембранной кровли.',
-          tag: 'Капитальный инжиниринг',
-          image: './images/modern-facade.jpg',
-        },
-      ],
+          title: 'Фасад и отделка',
+          desc: 'Подберём материалы фасада, остекление и отделку с учётом назначения здания и бюджета.',
+          image: './images/modern-facade.jpg'
+        }
+      ]
     },
     projects: {
-      eyebrow: 'портфель объектов',
-      headline: 'НАШИ ПРОЕКТЫ И ПРОГРЕСС ПО ЭТАЖАМ',
-      subtitle:
-        'Этажные индикаторы отражают реальную строительную готовность каркаса и фасадных работ. Нажмите на любой объект, чтобы открыть инженерный паспорт.',
+      sample: 'Пример',
+      eyebrow: 'Проекты',
+      headline: 'Типы зданий',
+      subtitle: 'Примеры помогают сравнить площадь, этажность и этапы строительства. Данные приведены для иллюстрации и не отражают портфель Enver Invest.',
       filters: {
         all: 'Все объекты',
         residential: 'Жилые комплексы',
@@ -341,8 +218,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER RESIDENCE',
           location: 'г. Ташкент, Мирзо-Улугбекский р-н',
-          status: 'Идёт строительство',
-          statusTone: 'orange',
           year: '2027',
           floorsBuilt: 14,
           floorsTotal: 16,
@@ -371,8 +246,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'commercial',
           title: 'ENVER PLAZA',
           location: 'г. Самарканд, деловой квартал',
-          status: 'Сдан в эксплуатацию',
-          statusTone: 'emerald',
           year: '2025',
           floorsBuilt: 12,
           floorsTotal: 12,
@@ -401,8 +274,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER PARK',
           location: 'Ташкентская область, Кибрайский р-н',
-          status: 'Идёт каркас · В продаже',
-          statusTone: 'orange',
           year: '2028',
           floorsBuilt: 5,
           floorsTotal: 10,
@@ -431,8 +302,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER HILLS',
           location: 'Ташкентская область, Бостанлык',
-          status: 'Нулевой цикл · Новый проект',
-          statusTone: 'navy',
           year: '2029',
           floorsBuilt: 2,
           floorsTotal: 8,
@@ -461,8 +330,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'industrial',
           title: 'SERGELI LOGISTICS HUB',
           location: 'г. Ташкент, Сергелийский р-н',
-          status: 'Сдан в эксплуатацию',
-          statusTone: 'emerald',
           year: '2025',
           floorsBuilt: 4,
           floorsTotal: 4,
@@ -491,8 +358,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'commercial',
           title: 'AXIS CORPORATE PAVILION',
           location: 'г. Ташкент, Шайхантахурский р-н',
-          status: 'Сдан в эксплуатацию',
-          statusTone: 'emerald',
           year: '2024',
           floorsBuilt: 7,
           floorsTotal: 7,
@@ -517,79 +382,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
         },
       ],
     },
-    pillars: {
-      eyebrow: 'почему выбирают enver',
-      headline: 'ДОВЕРИЕ В СТРОИТЕЛЬСТВЕ НАЧИНАЕТСЯ С КОНКРЕТИКИ',
-      subtitle:
-        'Никаких размытых обещаний — только инженерные регламенты, открытая площадка и договорная ответственность.',
-      tabs: [
-        {
-          id: 'deadlines',
-          num: '01',
-          tabLabel: 'Чёткие сроки',
-          headline: 'ГРАФИК ПРОИЗВОДСТВА РАБОТ ЗАФИКСИРОВАН В ДОГОВОРЕ',
-          description:
-            'Дата сдачи каждого этапа и всего объекта прописывается в календарном графике (ГПР). За просрочку предусмотрена прямая финансовая ответственность подрядчика.',
-          bullets: [
-            'Еженедельный фото- и видеоотчёт с привязкой к BIM-модели',
-            'Собственный парк башенных кранов и опалубки без ожидания аренды',
-            'Параллельное ведение монолита и инженерной подготовки',
-          ],
-          metric: '99.4%',
-          metricLabel: 'сдача точно в срок',
-        },
-        {
-          id: 'quality',
-          num: '02',
-          tabLabel: 'Контроль материалов',
-          headline: 'СЕРТИФИЦИРОВАННЫЕ МАТЕРИАЛЫ И ЛАБОРАТОРНЫЙ НАДЗОР',
-          description:
-            'Каждый миксер бетона и каждая партия арматуры проходят входной контроль. Заказчик может посетить стройку или проверить протоколы испытаний в любой момент.',
-          bullets: [
-            'Испытание кубиков бетона на 7-е и 28-е сутки в аккредитованной лаборатории',
-            'Ультразвуковая и магнитная проверка защитного слоя арматуры',
-            'Полная исполнительная документация на скрытые работы',
-          ],
-          metric: 'B25–B40',
-          metricLabel: 'сертифицированный бетон',
-        },
-        {
-          id: 'payment',
-          num: '03',
-          tabLabel: 'Прозрачная оплата',
-          headline: 'ОТКРЫТАЯ СМЕТА БЕЗ СКРЫТЫХ КОЭФФИЦИЕНТОВ',
-          description:
-            'Мы заранее согласовываем ведомость объёмов работ (ВОР), условия поэтапной оплаты и фиксируем стоимость ключевых конструктивных узлов.',
-          bullets: [
-            'Оплата строго по закрытым актам выполненных работ (форма КС-2 / КС-3)',
-            'Гибкие условия рассрочки и поэтапного финансирования',
-            'Прямые контракты с заводами ЖБИ, металлопроката и фасадных систем',
-          ],
-          metric: '0 ₽/$',
-          metricLabel: 'скрытых доплат сверх ВОР',
-        },
-        {
-          id: 'safety',
-          num: '04',
-          tabLabel: 'Сейсмостойкость и HSE',
-          headline: 'ИНЖЕНЕРНАЯ БЕЗОПАСНОСТЬ ПО НОРМАМ ШНК И ISO',
-          description:
-            'Строительство в сейсмоактивном регионе требует безупречной культуры узлов сопряжения, анкеровки и контроля качества сварных соединений.',
-          bullets: [
-            'Расчётная сейсмостойкость каркасов до 9 баллов по шкале MSK-64',
-            'Ежедневный инструктаж HSE и сертифицированные страховочные системы',
-            'Гарантийное сопровождение конструктива на 5 лет после сдачи',
-          ],
-          metric: '9 Б.',
-          metricLabel: 'сейсмический запас прочности',
-        },
-      ],
-    },
     calculator: {
-      eyebrow: 'инженерный калькулятор',
-      headline: 'ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ СРОКОВ И ОБЪЁМОВ',
-      subtitle:
-        'Выберите параметры будущего объекта, чтобы получить ориентировочный срок строительства, потребность в бетоне и сразу передать заявку в тендерный отдел.',
+      eyebrow: 'Калькулятор',
+      headline: 'Стоимость строительства',
+      subtitle: 'Укажите тип и площадь здания для предварительной оценки бюджета и сроков на основе условных расценок.',
       typeLabel: 'Тип объекта',
       types: [
         {
@@ -643,280 +439,139 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       estCrews: 'Состав бригад',
       crewsUnit: 'чел.',
       estBudget: 'Ориентир бюджета (коробка + сети)',
-      disclaimer:
-        'Расчёт является предварительным. Точная смета (ВОР) формируется отделом ПТО за 48 часов после получения проекта АР/КР.',
-      applyBtn: 'Перенести расчёт в заявку',
-    },
-    featuresSticky: {
-      eyebrow: 'надёжный партнёр на площадке',
-      headline: 'ПОЧЕМУ ЗАКАЗЧИКИ ДОВЕРЯЮТ НАМ СЛОЖНЫЕ ОБЪЕКТЫ',
-      subtitle:
-        'Каждая стройка сопровождается персональным руководителем проекта и прозрачной отчётностью.',
-      items: [
-        {
-          id: 'f1',
-          num: '01',
-          title: 'СОБСТВЕННАЯ ТЕХНИКА И ОПАЛУБКА',
-          desc: 'Не зависим от срывов у сторонних арендодателей: экскаваторы, бетононасосы и щитовая опалубка уже на балансе компании.',
-        },
-        {
-          id: 'f2',
-          num: '02',
-          title: 'ПЕРСОНАЛЬНЫЙ ДОСТУП НА ПЛОЩАДКУ',
-          desc: 'Заказчик в любой момент видит реальный темп работ как онлайн в еженедельном дашборде, так и при очном осмотре с инженером.',
-        },
-        {
-          id: 'f3',
-          num: '03',
-          title: 'КОНТРОЛЬ БЮДЖЕТА И ЗАКУПОК',
-          desc: 'Закупаем цемент, металлопрокат и фасадные системы напрямую у производителей с фиксацией стоимости траншей.',
-        },
-        {
-          id: 'f4',
-          num: '04',
-          title: 'ГАРАНТИЯ И ПОЛНАЯ ДОКУМЕНТАЦИЯ',
-          desc: 'Передаём полный комплект исполнительных схем, актов скрытых работ и несём гарантийные обязательства 60 месяцев.',
-        },
-      ],
+      disclaimer: 'Расчёт приведён для планирования. Итоговая цена и сроки зависят от проекта.',
+      applyBtn: 'Добавить расчёт в сообщение',
     },
     faq: {
-      eyebrow: 'ответы на частые вопросы',
-      headline: 'ВАШ ПРОЕКТ — НАШ ПРИОРИТЕТ',
+      headline: 'Частые вопросы',
       items: [
         {
           id: 'q1',
-          q: 'Какие минимальные объёмы и регионы вы берёте в генподряд?',
-          a: 'Мы работаем по объектам от 1 500 м² в Ташкенте, Ташкентской области, Самарканде и крупных промышленных зонах Узбекистана. Для коммерческого подряда возможен выезд на площадки по всей республике.',
+          q: 'Что нужно для сметы?',
+          a: 'Укажите расположение, площадь и этажность здания, приложите чертежи при наличии.'
         },
         {
           id: 'q2',
-          q: 'Как фиксируются сроки и стоимость в договоре?',
-          a: 'До подписания контракта наш отдел ПТО проверяет чертежи и формирует детальную ведомость объёмов работ (ВОР). Итоговая стоимость узлов и график этапов фиксируются приложением к договору.',
+          q: 'Как определяются сроки?',
+          a: 'График зависит от объёма работ, поставок и готовности площадки.'
         },
         {
           id: 'q3',
-          q: 'Можно ли контролировать качество бетона и арматуры во время стройки?',
-          a: 'Да. На каждую партию бетона отбираются контрольные образцы-кубики, а скрытые работы (армирование, гидроизоляция, закладные детали) принимаются по актам с фотофиксацией до заливки.',
+          q: 'Работаете в других регионах?',
+          a: 'Уточните район и вид работ по телефону, чтобы обсудить возможность выезда.'
         },
         {
           id: 'q4',
-          q: 'Вы работаете по нашему готовому проекту или проектируете с нуля?',
-          a: 'Возможны оба формата: классический генподряд по вашему проекту АР/КР, либо формат Design & Build — разработка архитектурной концепции, конструктива, прохождение экспертизы и последующее строительство.',
-        },
-      ],
-    },
-    team: {
-      eyebrow: 'инженерное руководство',
-      headline: 'СИЛЬНЫЙ ФУНДАМЕНТ. ОПЫТНАЯ КОМАНДА.',
-      members: [
-        {
-          id: 't1',
-          name: 'РУСТАМ КАРИМОВ',
-          role: 'Главный инженер проектов',
-          exp: '16 лет в монолитном строительстве',
-          bio: 'Руководил возведением свыше 150 000 м² жилых и офисных комплексов в Ташкенте и Самарканде. Эксперт по сейсмостойким конструкциям.',
-          image: './images/hero-engineer.jpg',
-        },
-        {
-          id: 't2',
-          name: 'ТИМУР И МАДИНА АЗИМОВЫ',
-          role: 'Отдел ПТО и BIM-координации',
-          exp: 'Смета, технадзор и календарный контроль',
-          bio: 'Обеспечивают точность ведомостей объёмов работ, цифровой аудит чертежей и лабораторную приёмку каждого этапа строительства.',
-          image: './images/bim-team.jpg',
-        },
-      ],
-    },
-    ctaBanner: {
-      headline: 'ГОТОВЫ ЗАПУСТИТЬ СТРОИТЕЛЬСТВО БЕЗ РИСКОВ?',
-      subtext:
-        'Отправьте эскиз или ТЗ — инженер-сметчик подготовит предварительный расчёт и график работ за 48 часов.',
-      btn: 'Оставить заявку',
+          q: 'Как связаться с компанией?',
+          a: 'Позвоните по номеру ниже или подготовьте сообщение для отправки по SMS.'
+        }
+      ]
     },
     contact: {
-      eyebrow: 'отдел тендеров и консультаций',
-      headline: 'ОБСУДИМ ВАШ ПРОЕКТ ИЛИ ПОМОЖЕМ С ВЫБОРОМ',
-      subtitle:
-        'Оставьте контакты — ведущий инженер или менеджер свяжется в рабочее время, ответит по срокам, смете и условиям оплаты.',
-      phoneLabel: 'Телефон',
-      addressLabel: 'Офис',
-      addressValue: 'г. Ташкент, Мирзо-Улугбекский р-н, ул. Осиё, 15',
-      hoursLabel: 'Режим работы',
-      hoursValue: 'Ежедневно 09:00 – 19:00 (Вс по записи)',
-      emailLabel: 'Для тендеров и ТЗ',
-      formName: 'Ваше имя или компания',
-      formNamePh: 'Например, Сардор / Orient Development',
+      headline: 'Обсудим ваш проект',
+      subtitle: 'Позвоните или подготовьте сообщение с описанием проекта и отправьте его с телефона.',
+      formName: 'Имя или компания',
       formPhone: 'Телефон',
-      formType: 'Тип задачи',
-      formNote: 'Площадь и детали проекта',
-      formNotePh: 'Укажите локацию, примерную площадь (м²) или интересующий объект...',
-      submitBtn: 'Отправить заявку',
-      successTitle: 'Заявка принята в работу',
-      successBody:
-        'Спасибо! Инженерный отдел ENVER получил параметры вашего запроса и свяжется с вами в течение рабочего дня.',
-      resetBtn: 'Отправить ещё запрос',
-      prefillNote: 'Параметры из калькулятора прикреплены',
-    },
-    footer: {
-      touchTitle: 'КОНТАКТЫ',
-      companyTitle: 'НАВИГАЦИЯ',
-      servicesTitle: 'НАПРАВЛЕНИЯ',
-      companyLinks: [
-        { label: 'Проекты и этажность', href: '#projects' },
-        { label: 'Услуги подрядчика', href: '#services' },
-        { label: 'О компании и стандарты', href: '#company' },
-        { label: 'Калькулятор сметы', href: '#calculator' },
-        { label: 'Частые вопросы', href: '#faq' },
-      ],
-      serviceLinks: [
-        'Генеральный подряд',
-        'Монолитно-каркасные работы',
-        'Design & BIM-проектирование',
-        'Склады и промздания',
-        'Фасады и инженерные сети',
-      ],
-      copyright: '© 2026 ENVER. Строительная компания полного цикла. Все права защищены.',
-      watermark: '©2026 ENVER',
+      formNote: 'Детали проекта',
+      formNotePh: 'Район, площадь, виды работ',
+      prepare: 'Подготовить текст',
+      sms: 'Открыть SMS',
+      instructions: 'Скопируйте сообщение или проверьте и отправьте его в приложении SMS.',
+      copy: 'Копировать',
+      copied: 'Скопировано'
     },
   },
 
   uz: {
-    metaTitle: 'ENVER — To‘liq sikldagi bosh pudratchi qurilish kompaniyasi',
-    topbar: {
-      hours: 'Du–Sha: 09:00 – 19:00',
-      region: 'Toshkent · Samarqand · O‘zbekiston',
-    },
+    metaTitle: 'Enver Invest — Qurilish-montaj ishlari',
     nav: {
+      menu: 'Menyu',
+      home: 'Bosh sahifa',
       projects: 'Loyihalar',
       services: 'Xizmatlar',
       company: 'Kompaniya',
       calculator: 'Smeta',
       contacts: 'Aloqa',
-      cta: 'Hisob-kitob olish',
+      cta: 'Bog‘lanish',
     },
     hero: {
-      eyebrow: 'loyihalash va poydevordan topshirishgacha — yagona pudratchi',
-      titleLine1: 'ISHONCHLI QURILISH,',
-      titleLine2: 'ANIQ MUDDATLAR.',
-      subtitle:
-        'ENVER — O‘zbekistonda turar-joy majmualari, biznes markazlar va sanoat obyektlarini quruvchi bosh pudratchi. Muddatlarni shartnomada qat’iy belgilaymiz, har bir bosqichni ochiq ko‘rsatamiz va materiallarni laboratoriyada tekshiramiz.',
-      statNumber: '120 000+',
-      statLabel: 'm² monolit va metall konstruksiyalar topshirilgan va jarayonda',
-      primaryCta: 'Loyihani muhokama qilish',
-      secondaryCta: 'Obyektlarni ko‘rish',
-      coords: '41°18′N 69°14′E · SHNQ / GOST · ISO 9001:2015',
-      scrollHint: 'PASTGA SURING',
-    },
-    marquee: {
-      line1: 'SIZNING G‘OYANGIZ — BIZNING QURILISH · HAR BIR MILLIMETRDA ANIQLIK · ',
-      line2: 'BOSH PUDRAT · MONOLIT · BIM MUHANDISLIK · SANOAT OBYEKTLARI · ',
+      eyebrow: 'Qurilish-montaj ishlari',
+      titleLine1: 'Poydevordan',
+      titleLine2: 'kalitgacha',
+      subtitle: 'Enver Invest bilan qurilish jarayonini birinchi chizmadan tayyor binogacha bosqichma-bosqich kuzating.',
+      primaryCta: 'Loyihalar',
+      secondaryCta: 'Smeta hisoblash',
+      scrollHint: 'Pastga suring',
+      process: 'Qurilish jarayoni',
+      stages: [
+        {
+          label: 'Loyihalash',
+          title: 'Birinchi chizma',
+          text: 'Binodan kim va qanday foydalanishini siz bilan aniqlaymiz. Maydonni o‘rganib, qavatlar rejasini, smeta va ish jadvalini tayyorlaymiz.'
+        },
+        {
+          label: 'Poydevor',
+          title: 'Mustahkam asos',
+          text: 'Tuproq xususiyatlari va bino yukiga mos poydevor tanlaymiz. Beton quyishdan oldin armatura va qoliplarni tekshiramiz.'
+        },
+        {
+          label: 'Karkas',
+          title: 'Qavatma-qavat',
+          text: 'Ustunlar va qavatlararo plitalarni ketma-ket quyamiz. Har bir qavatda o‘lchamlar va beton mustahkamligini tekshiramiz.'
+        },
+        {
+          label: 'Fasad',
+          title: 'Binoning qiyofasi',
+          text: 'Fasadga issiqlik izolyatsiyasi va oynalarni o‘rnatamiz. Ichkarida elektr, suv va shamollatish tizimlarini ulaymiz.'
+        },
+        {
+          label: 'Topshirish',
+          title: 'Kalit sizda',
+          text: 'Barcha tizimlarni sinovdan o‘tkazamiz, hovlini obodonlashtiramiz. Binoni siz bilan ko‘zdan kechirib, hujjatlar va kalitlarni topshiramiz.'
+        }
+      ]
     },
     about: {
-      eyebrow: 'muhandislik intizomi',
-      headline: 'BIZ SHUNCHAKI BINO EMAS — SHAHARLAR TAYANCHINI QURAMIZ',
-      p1: '2020-yildan buyon ENVER jamoasi Toshkent shahri, Toshkent viloyati va Samarqandda zamonaviy turar-joylar, ofis majmualari va logistika terminallarini barpo etib kelmoqda. Har bir maydon raqamli jadval va haftalik hisobot bilan nazorat qilinadi.',
-      p2: 'Bizda o‘z PTO bo‘limi, maxsus texnika parki, malakali monolitchilar brigadasi hamda SHNQ me’yorlari asosida B25–B40 beton va A500C armatura kirish nazorati mavjud.',
-      stats: {
-        val1: '46+',
-        lbl1: 'O‘zbekiston bo‘ylab muvaffaqiyatli bosqich va korpuslar',
-        val2: '99.4%',
-        lbl2: 'Shartnoma muddatlariga qat’iy rioya etilishi',
-        val3: '240+',
-        lbl3: 'Shtatdagi muhandislar, prorablar va ustalar',
-      },
-      partnersEyebrow: 'standartlar va texnologik hamkorlar',
+      name: '«Enver Invest» MChJ',
+      description: 'Qurilish-montaj ishlari uchun avval chizmangizni va maydon holatini ko‘rib chiqamiz. Siz bilan ish hajmi, materiallar va bajarish muddatini kelishamiz.',
+      region: 'Ro‘yxatdan o‘tgan hudud',
+      location: 'Samarqand viloyati, Narpay tumani',
+      tin: 'STIR',
+      director: 'Rahbar',
+      date: 'Ro‘yxatdan o‘tgan sana',
+      code: 'IFUT'
     },
-    servicesDark: {
-      eyebrow: 'loyihadan foydalanishga topshirishgacha',
-      headline: 'HAR QANDAY KO‘LAMDAGI OBYEKTLAR UCHUN KOMPLEKS YECHIMLAR',
-      allBtn: 'Hajmni hisoblash',
-      cards: [
-        {
-          id: 'gen',
-          num: '01',
-          title: 'BOSH PUDRAT XIZMATI',
-          shortDesc:
-            'Qurilish maydonchasini to‘liq boshqarish, subpudratchilarni muvofiqlashtirish, ta’minot grafigi va davlat qabuliga topshirish.',
-          scope: ['Kotlovan va qoziq poydevor', 'Barcha pudratchilar koordinatsiyasi', 'Ijro hujjatlari va GASN'],
-          metricLabel: 'Muddat nazorati',
-          metricValue: '100% jadval bo‘yicha',
-          image: './images/hero-excavator.jpg',
-        },
-        {
-          id: 'mono',
-          num: '02',
-          title: 'MONOLIT VA KARKAS',
-          shortDesc:
-            '9 ballgacha seysmik bardoshlilik hisobi bilan har qanday qavatli temir-beton karkaslarni yuqori aniqlikda ko‘tarish.',
-          scope: ['O‘z qolip (opalubka) tizimi', 'B25–B40 markali beton', 'Choklarni ultratovushda tekshirish'],
-          metricLabel: 'Quyish sur’ati',
-          metricValue: 'oyiga 3 qavatgacha',
-          image: './images/project-residence.jpg',
-        },
-        {
-          id: 'bim',
-          num: '03',
-          title: 'DESIGN & BIM LOYIHALASH',
-          shortDesc:
-            'Texnika maydonga chiqmasidan oldin Revit / BIM da 3D model yaratib, xatolar va ortiqcha xarajatlarni bartaraf etamiz.',
-          scope: ['Revit / Navisworks tahlili', 'Armatura sarfini 12% gacha tejash', 'Aniq ish hajmlari qaydnomasini tuzish'],
-          metricLabel: 'Smeta aniqligi',
-          metricValue: '±1.8%',
-          image: './images/hero-engineer.jpg',
-        },
-        {
-          id: 'ind',
-          num: '04',
-          title: 'TIJORAT VA SANOAT',
-          shortDesc:
-            'Biznes markazlar, ishlab chiqarish sexlari va A toifali metall karkasli logistika omborlarini kalit topshirish asosida qurish.',
-          scope: ['Katta oraliqli fermalar va sendvich-panellar', 'Toppingli sanoat pollari', 'Tashqi va ichki muhandislik tarmoqlari'],
-          metricLabel: 'Tayanchsiz oraliq',
-          metricValue: '36 m gacha',
-          image: './images/steel-frame.jpg',
-        },
-      ],
-    },
-    servicesMatrix: {
-      eyebrow: 'pudratchi ixtisosligi',
-      headline: 'QURILISH ISHLAB CHIQARISHINING ASOSIY YO‘NALISHLARI',
-      actionLabel: 'Taklif olish',
+    services: {
+      headline: 'Qaysi ishlar kerak?',
+      action: 'Ishni muhokama qilish',
       rows: [
         {
-          num: '01',
-          title: 'KO‘P QAVATLI TURAR-JOYLAR',
-          desc: 'Kotlovan va yerosti avtoturargohidan tortib fasad bezagi hamda hududni obodonlashtirishgacha to‘liq qurilish.',
-          tag: 'B2C / B2B Development',
-          image: './images/project-residence.jpg',
+          title: 'Maydon va poydevor',
+          desc: 'Yer ishlari, poydevor turi va zarur materiallarni loyiha chizmasi asosida muhokama qilamiz.',
+          image: './images/hero-excavator.jpg'
         },
         {
-          num: '02',
-          title: 'BIZNES MARKAZLAR VA PLAZALAR',
-          desc: 'Panoramali vitraj oynalar va ventilyatsiyali fasadlarga ega zamonaviy ofis va savdo majmualari.',
-          tag: 'Tijorat arxitekturasi',
-          image: './images/project-plaza.jpg',
+          title: 'Temir-beton karkas',
+          desc: 'Ustunlar, devorlar va qavatlararo plitalar uchun qolip, armatura va beton hajmini aniqlaymiz.',
+          image: './images/project-residence.jpg'
         },
         {
-          num: '03',
-          title: 'OMBORLAR VA ZAVOD BINOLARI',
-          desc: 'Tez tiklanadigan metall karkasli komplekslar, logistika markazlari va og‘ir yuklamali ishlab chiqarish maydonlari.',
-          tag: 'Sanoat pudrati',
-          image: './images/steel-frame.jpg',
+          title: 'Metall konstruksiyalar',
+          desc: 'Tayanchlar, to‘sinlar va tom konstruksiyalarini montaj qilish tartibini kelishamiz.',
+          image: './images/steel-frame.jpg'
         },
         {
-          num: '04',
-          title: 'FASAD, TOM VA REKONSTRUKSIYA',
-          desc: 'Tayanch konstruksiyalarni kuchaytirish, muhandislik tizimlarini yangilash, osma fasad va membrana tom o‘rnatish.',
-          tag: 'Kapital muhandislik',
-          image: './images/modern-facade.jpg',
-        },
-      ],
+          title: 'Fasad va pardoz',
+          desc: 'Fasad materiali, oynalar va pardoz turini bino vazifasi hamda budjetga qarab tanlaymiz.',
+          image: './images/modern-facade.jpg'
+        }
+      ]
     },
     projects: {
-      eyebrow: 'obyektlar portfeli',
-      headline: 'LOYIHALARIMIZ VA QAVATLAR BO‘YICHA JARAYON',
-      subtitle:
-        'Har bir kartadagi qavat ko‘rsatkichi karkas va fasad ishlarining real tayyorligini aks ettiradi. Muhandislik pasportini ochish uchun loyihani bosing.',
+      sample: 'Namuna',
+      eyebrow: 'Loyihalar',
+      headline: 'Bino turlari',
+      subtitle: 'Bu namunalar bino maydoni, qavatlari va qurilish bosqichlarini taqqoslash uchun berilgan. Ular Enver Invest bajargan obyektlar ro‘yxatini aks ettirmaydi.',
       filters: {
         all: 'Barcha obyektlar',
         residential: 'Turar-joylar',
@@ -938,8 +593,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER RESIDENCE',
           location: 'Toshkent sh., Mirzo Ulug‘bek tumani',
-          status: 'Qurilish ketmoqda',
-          statusTone: 'orange',
           year: '2027',
           floorsBuilt: 14,
           floorsTotal: 16,
@@ -968,8 +621,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'commercial',
           title: 'ENVER PLAZA',
           location: 'Samarqand sh., ishbilarmonlar hududi',
-          status: 'Topshirilgan',
-          statusTone: 'emerald',
           year: '2025',
           floorsBuilt: 12,
           floorsTotal: 12,
@@ -998,8 +649,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER PARK',
           location: 'Toshkent viloyati, Qibray tumani',
-          status: 'Karkas ko‘tarilmoqda · Sotuvda',
-          statusTone: 'orange',
           year: '2028',
           floorsBuilt: 5,
           floorsTotal: 10,
@@ -1028,8 +677,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER HILLS',
           location: 'Toshkent viloyati, Bo‘stonliq',
-          status: 'Nol sikli · Yangi loyiha',
-          statusTone: 'navy',
           year: '2029',
           floorsBuilt: 2,
           floorsTotal: 8,
@@ -1058,8 +705,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'industrial',
           title: 'SERGELI LOGISTICS HUB',
           location: 'Toshkent sh., Sergeli tumani',
-          status: 'Topshirilgan',
-          statusTone: 'emerald',
           year: '2025',
           floorsBuilt: 4,
           floorsTotal: 4,
@@ -1088,8 +733,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'commercial',
           title: 'AXIS CORPORATE PAVILION',
           location: 'Toshkent sh., Shayxontohur tumani',
-          status: 'Topshirilgan',
-          statusTone: 'emerald',
           year: '2024',
           floorsBuilt: 7,
           floorsTotal: 7,
@@ -1114,79 +757,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
         },
       ],
     },
-    pillars: {
-      eyebrow: 'nega aynan enver',
-      headline: 'QURILISHDAGI ISHONCH ANIQ FAKTLARDAN BOSHLANADI',
-      subtitle:
-        'Mavhum va’dalar emas — qat’iy muhandislik reglamenti, ochiq maydon va shartnoma mas’uliyati.',
-      tabs: [
-        {
-          id: 'deadlines',
-          num: '01',
-          tabLabel: 'Aniq muddatlar',
-          headline: 'ISHLAR JADVALI SHARTNOMADA QAT’IY BELGILANADI',
-          description:
-            'Har bir bosqich va butun obyektning topshirish sanasi kalendar jadvalda qayd etiladi. Kechikish uchun pudratchining moliyaviy javobgarligi ko‘zda tutiladi.',
-          bullets: [
-            'BIM-modelga bog‘langan haftalik foto va video hisobotlar',
-            'Ijaraga qaram bo‘lmagan o‘z minora kranlari va qolip parki',
-            'Monolit va muhandislik tayyorgarligini parallel olib borish',
-          ],
-          metric: '99.4%',
-          metricLabel: 'o‘z vaqtida topshirish',
-        },
-        {
-          id: 'quality',
-          num: '02',
-          tabLabel: 'Material nazorati',
-          headline: 'SERTIFIKATLANGAN MATERIALLAR VA LABORATORIYA NAZORATI',
-          description:
-            'Har bir beton partiyasi va armatura kirish tekshiruvidan o‘tadi. Buyurtmachi istalgan vaqtda maydonga tashrif buyurib, sinov bayonnomalarini ko‘rishi mumkin.',
-          bullets: [
-            'Akkreditatsiyali laboratoriyada 7 va 28 kunlik beton kubik sinovlari',
-            'Armatura himoya qatlamini ultratovush va magnit bilan tekshirish',
-            'Yashirin ishlar uchun to‘liq ijro dalolatnomalari',
-          ],
-          metric: 'B25–B40',
-          metricLabel: 'sertifikatlangan beton',
-        },
-        {
-          id: 'payment',
-          num: '03',
-          tabLabel: 'Qulay to‘lov',
-          headline: 'YASHIRIN KOEFFITSIYENTLARSIZ OCHIQ SMETA',
-          description:
-            'Ish hajmlari qaydnomasini (VOR) oldindan kelishamiz, bosqichma-bosqich to‘lov va bo‘lib to‘lash shartlarini shaffof tushuntiramiz.',
-          bullets: [
-            'To‘lov faqat bajarilgan ishlar dalolatnomasi (KS-2 / KS-3) bo‘yicha',
-            'Bosqichli moliyalashtirish va qulay bo‘lib to‘lash shartlari',
-            'JBI, metall prokat va fasad zavodlari bilan to‘g‘ridan-to‘g‘ri shartnomalar',
-          ],
-          metric: '0%',
-          metricLabel: 'smetadan tashqari yashirin to‘lovlar',
-        },
-        {
-          id: 'safety',
-          num: '04',
-          tabLabel: 'Seysmika va HSE',
-          headline: 'SHNQ VA ISO ME’YORLARI BO‘YICHA MUHANDISLIK XAVFSIZLIGI',
-          description:
-            'Seysmik faol hududda qurilish tugunlar birikmasi, ankerlash va payvand choklari sifatiga mukammal yondashuvni talab qiladi.',
-          bullets: [
-            'MSK-64 shkalasi bo‘yicha 9 ballgacha hisoblangan seysmik zaxira',
-            'Har kunlik HSE yo‘riqnomasi va sertifikatlangan xavfsizlik tizimlari',
-            'Topshirilgandan so‘ng konstruksiyaga 5 yillik kafolat xizmati',
-          ],
-          metric: '9 B.',
-          metricLabel: 'seysmik mustahkamlik zaxirasi',
-        },
-      ],
-    },
     calculator: {
-      eyebrow: 'muhandislik kalkulyatori',
-      headline: 'MUDDAT VA HAJMLARNI DASTLABKI HISOBLASH',
-      subtitle:
-        'Kelajakdagi obyektingiz parametrlarini tanlab, taxminiy qurilish muddati va beton hajmini bilib oling hamda so‘rovni darhol tender bo‘limiga yuboring.',
+      eyebrow: 'Smeta kalkulyatori',
+      headline: 'Qurilish qancha turadi?',
+      subtitle: 'Bino turi va maydonini tanlang. Kalkulyator namunaviy narxlar asosida taxminiy budjet va muddatni hisoblaydi.',
       typeLabel: 'Obyekt turi',
       types: [
         {
@@ -1240,280 +814,139 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       estCrews: 'Brigada tarkibi',
       crewsUnit: 'kishi',
       estBudget: 'Taxminiy byudjet (karkas + tarmoq)',
-      disclaimer:
-        'Hisob-kitob dastlabki xarakterga ega. Aniq smeta (VOR) AR/KR chizmalari olingandan so‘ng 48 soat ichida PTO bo‘limi tomonidan tuziladi.',
-      applyBtn: 'Hisobni arizaga biriktirish',
-    },
-    featuresSticky: {
-      eyebrow: 'maydondagi ishonchli hamkor',
-      headline: 'NEGA BUYURTMACHILAR MURAKKAB OBYEKTLARNI BIZGA ISHONADI',
-      subtitle:
-        'Har bir qurilishga shaxsiy loyiha rahbari va shaffof hisobot tizimi biriktiriladi.',
-      items: [
-        {
-          id: 'f1',
-          num: '01',
-          title: 'O‘Z TEXNIKA VA QOLIP PARKI',
-          desc: 'Tashqi ijarachilarning kechikishiga bog‘liq emasmiz: ekskavatorlar, beton nasoslari va qolip tizimlari kompaniya balansida.',
-        },
-        {
-          id: 'f2',
-          num: '02',
-          title: 'QURILISH MAYDONIGA SHAXSIY KIRISH',
-          desc: 'Buyurtmachi ish sur’atini ham haftalik onlayn hisobotda, ham muhandis hamrohligida joyida bemalol tekshirishi mumkin.',
-        },
-        {
-          id: 'f3',
-          num: '03',
-          title: 'BYUDJET VA XARIDLAR NAZORATI',
-          desc: 'Sement, armatura va fasad tizimlarini bevosita zavodlardan xarid qilib, transh narxlarini qat’iy ushlab turamiz.',
-        },
-        {
-          id: 'f4',
-          num: '04',
-          title: '60 OYLIK KAFOLAT VA HUJJATLAR',
-          desc: 'Barcha ijro chizmalari, yashirin ishlar dalolatnomalarini topshiramiz va 5 yil davomida kafolat javobgarligini olamiz.',
-        },
-      ],
+      disclaimer: 'Bu hisob faqat rejalashtirish uchun. Aniq narx va muddatni loyiha chizmalari asosida kelishamiz.',
+      applyBtn: 'Hisobni xabarga qo‘shish',
     },
     faq: {
-      eyebrow: 'ko‘p so‘raladigan savollar',
-      headline: 'SIZNING LOYIHANGIZ — BIZNING USTUVORLIGIMIZ',
+      headline: 'Ko‘p so‘raladigan savollar',
       items: [
         {
           id: 'q1',
-          q: 'Qaysi minimal hajm va hududlarda bosh pudratga kirasiz?',
-          a: 'Toshkent shahri, Toshkent viloyati, Samarqand hamda respublikaning yirik sanoat zonalarida 1 500 m² dan boshlangan obyektlarni qabul qilamiz.',
+          q: 'Smeta uchun nima kerak?',
+          a: 'Bino joylashuvi, maydoni va qavatlar sonini ayting. Chizma bo‘lsa, qaysi ishlarni bajarish kerakligini ham belgilang.'
         },
         {
           id: 'q2',
-          q: 'Muddat va narx shartnomada qanday mustahkamlanadi?',
-          a: 'Shartnoma imzolanishidan avval PTO bo‘limimiz chizmalarni tekshirib, batafsil ish hajmlari qaydnomasini (VOR) tuzadi. Narx va kalendar grafik shartnomaga ilova qilinadi.',
+          q: 'Qurilish muddati qanday belgilanadi?',
+          a: 'Ish hajmi, material yetkazib berish va maydonning tayyorligiga qarab har bir bosqich uchun muddat kelishiladi.'
         },
         {
           id: 'q3',
-          q: 'Qurilish davomida beton va armatura sifatini tekshirish mumkinmi?',
-          a: 'Albatta. Har bir beton partiyasidan nazorat kubiklari olinadi, yashirin ishlar (armaturalash, gidroizolyatsiya) esa beton quyishdan oldin foto-dalolatnoma bilan qabul qilinadi.',
+          q: 'Boshqa hududdagi obyektni muhokama qilsak bo‘ladimi?',
+          a: 'Obyekt joylashgan tuman va ish turini telefon orqali ayting. Maydonga chiqish imkoniyatini aniqlaymiz.'
         },
         {
           id: 'q4',
-          q: 'Tayyor loyiha bilan ishlaysizmi yoki noldan loyihalaysizmi?',
-          a: 'Har ikki formatda ishlaymiz: sizning tayyor AR/KR loyihangiz bo‘yicha klassik bosh pudrat yoki Design & Build — konsepsiyadan ekspertiza va to‘liq qurilishgacha.',
-        },
-      ],
-    },
-    team: {
-      eyebrow: 'muhandislik rahbariyati',
-      headline: 'MUSTAHKAM POYDEVOR. TAJRIBALI JAMOA.',
-      members: [
-        {
-          id: 't1',
-          name: 'RUSTAM KARIMOV',
-          role: 'Bosh loyiha muhandisi',
-          exp: 'Monolit qurilishda 16 yillik tajriba',
-          bio: 'Toshkent va Samarqandda 150 000 m² dan ortiq turar-joy va ofis majmualari qurilishiga rahbarlik qilgan. Seysmobardosh konstruksiyalar eksperti.',
-          image: './images/hero-engineer.jpg',
-        },
-        {
-          id: 't2',
-          name: 'TIMUR VA MADINA AZIMOVLAR',
-          role: 'PTO va BIM koordinatsiya bo‘limi',
-          exp: 'Smeta, texnik nazorat va kalendar jadval',
-          bio: 'Ish hajmlari qaydnomasining aniqligini, chizmalarning raqamli auditini va har bir bosqichning laboratoriya qabulini ta’minlaydi.',
-          image: './images/bim-team.jpg',
-        },
-      ],
-    },
-    ctaBanner: {
-      headline: 'XAVFSIZ VA ANIQ QURILISHNI BOSHLASHGA TAYYORMISIZ?',
-      subtext:
-        'Eskiz yoki texnik topshiriqni yuboring — smeta muhandisimiz 48 soat ichida dastlabki hisob va jadvalni tayyorlaydi.',
-      btn: 'Ariza qoldirish',
+          q: 'Loyiha bo‘yicha kimga murojaat qilaman?',
+          a: 'Enver Invest bilan quyidagi raqam orqali bog‘laning yoki loyiha tafsilotlarini SMS uchun tayyorlang.'
+        }
+      ]
     },
     contact: {
-      eyebrow: 'tender va maslahat bo‘limi',
-      headline: 'LOYIHANGIZNI MUHOKAMA QILAMIZ YOKI TANLOVDA YORDAM BERAMIZ',
-      subtitle:
-        'Ism va telefon raqamingizni qoldiring — yetakchi muhandis yoki menejer bog‘lanib, muddat, smeta va to‘lov shartlarini tushuntirib beradi.',
-      phoneLabel: 'Telefon',
-      addressLabel: 'Ofis manzili',
-      addressValue: 'Toshkent sh., Mirzo Ulug‘bek tumani, Osiyo ko‘chasi, 15',
-      hoursLabel: 'Ish tartibi',
-      hoursValue: 'Har kuni 09:00 – 19:00 (Yak — kelishuv asosida)',
-      emailLabel: 'Tender va TZ uchun',
-      formName: 'Ismingiz yoki kompaniya nomi',
-      formNamePh: 'Masalan, Sardor / Orient Development',
+      headline: 'Loyihangizni muhokama qilaylik',
+      subtitle: 'Qo‘ng‘iroq qiling yoki loyiha tafsilotlarini yozing. Tayyor xabarni telefoningiz orqali yuborishingiz mumkin.',
+      formName: 'Ism yoki kompaniya',
       formPhone: 'Telefon',
-      formType: 'Murojaat turi',
-      formNote: 'Maydon va loyiha tafsilotlari',
-      formNotePh: 'Hudud, taxminiy maydon (m²) yoki qiziqtirgan obyektni yozing...',
-      submitBtn: 'Ariza yuborish',
-      successTitle: 'Arizangiz qabul qilindi',
-      successBody:
-        'Rahmat! ENVER muhandislik bo‘limi so‘rovingiz parametrlarini oldi va ish kuni davomida siz bilan bog‘lanadi.',
-      resetBtn: 'Yana so‘rov yuborish',
-      prefillNote: 'Kalkulyator parametrlari arizaga biriktirildi',
-    },
-    footer: {
-      touchTitle: 'ALOQA',
-      companyTitle: 'BO‘LIMLAR',
-      servicesTitle: 'YO‘NALISHLAR',
-      companyLinks: [
-        { label: 'Loyihalar va qavatlar', href: '#projects' },
-        { label: 'Pudrat xizmatlari', href: '#services' },
-        { label: 'Kompaniya haqida', href: '#company' },
-        { label: 'Smeta kalkulyatori', href: '#calculator' },
-        { label: 'Ko‘p beriladigan savollar', href: '#faq' },
-      ],
-      serviceLinks: [
-        'Bosh pudrat',
-        'Monolit-karkas ishlari',
-        'Design & BIM loyihalash',
-        'Ombor va sanoat binolari',
-        'Fasad va muhandislik tarmoqlari',
-      ],
-      copyright: '© 2026 ENVER. To‘liq sikldagi qurilish kompaniyasi. Barcha huquqlar himoyalangan.',
-      watermark: '©2026 ENVER',
+      formNote: 'Loyiha tafsilotlari',
+      formNotePh: 'Hudud, maydon va kerakli ishlarni yozing',
+      prepare: 'Xabar tayyorlash',
+      sms: 'SMS ochish',
+      instructions: 'Xabarni nusxalang yoki SMS ilovasida tekshirib, yuboring.',
+      copy: 'Nusxalash',
+      copied: 'Nusxalandi'
     },
   },
 
   en: {
-    metaTitle: 'ENVER — Full-Cycle General Construction Contractor',
-    topbar: {
-      hours: 'Mon–Sat: 09:00 – 19:00',
-      region: 'Tashkent · Samarkand · Uzbekistan',
-    },
+    metaTitle: 'Enver Invest — Construction and installation',
     nav: {
+      menu: 'Menu',
+      home: 'Home',
       projects: 'Projects',
       services: 'Services',
       company: 'Company',
       calculator: 'Estimator',
       contacts: 'Contacts',
-      cta: 'Request Quote',
+      cta: 'Contact us',
     },
     hero: {
-      eyebrow: 'from concept & foundation to state commissioning',
-      titleLine1: 'RELIABLE CONSTRUCTION,',
-      titleLine2: 'FIXED TIMELINES.',
-      subtitle:
-        'ENVER is a general construction contractor delivering residential towers, commercial plazas, and industrial hubs across Uzbekistan. We lock handover dates by contract, give open site visibility, and verify every concrete batch in certified labs.',
-      statNumber: '120,000+',
-      statLabel: 'm² of monolithic & steel structures delivered and active',
-      primaryCta: 'Discuss Project',
-      secondaryCta: 'View Developments',
-      coords: '41°18′N 69°14′E · SHNK / GOST · ISO 9001:2015',
-      scrollHint: 'SCROLL DOWN',
-    },
-    marquee: {
-      line1: 'YOUR VISION, OUR BUILD · PRECISION IN EVERY MILLIMETER · ',
-      line2: 'GENERAL CONTRACTING · MONOLITHIC FRAMES · BIM ENGINEERING · INDUSTRIAL · ',
+      eyebrow: 'Construction and installation',
+      titleLine1: 'From foundation',
+      titleLine2: 'to handover',
+      subtitle: 'Follow a building from the first drawing to the final handover with Enver Invest.',
+      primaryCta: 'View projects',
+      secondaryCta: 'Estimate costs',
+      scrollHint: 'Scroll down',
+      process: 'Construction process',
+      stages: [
+        {
+          label: 'Design',
+          title: 'The first sketch',
+          text: 'We start with the people who will use your building. We survey the site, draw up floor plans and agree on a budget and schedule.'
+        },
+        {
+          label: 'Foundation',
+          title: 'Solid ground',
+          text: 'Soil conditions and structural loads guide the foundation design. We inspect the reinforcement and formwork before pouring concrete.'
+        },
+        {
+          label: 'Structure',
+          title: 'Floor by floor',
+          text: 'We cast the columns and slabs in sequence, checking dimensions and concrete strength on every floor.'
+        },
+        {
+          label: 'Façade',
+          title: 'Taking shape',
+          text: 'We insulate the façade and install the glazing while our interior crews connect power, water and ventilation.'
+        },
+        {
+          label: 'Handover',
+          title: 'Keys in hand',
+          text: 'We test the systems, landscape the grounds and walk you through the finished building before handing over the documents and keys.'
+        }
+      ]
     },
     about: {
-      eyebrow: 'engineering discipline',
-      headline: 'WE BUILD MORE THAN STRUCTURES — WE ENGINEER URBAN BACKBONES',
-      p1: 'Since 2020, ENVER has delivered residential quarters, commercial offices, and logistics hubs in Tashkent, Tashkent Region, and Samarkand. Every active site runs on a digital milestone schedule with weekly photographic verification.',
-      p2: 'We combine an in-house technical engineering department (PTO), owned heavy machinery, certified concrete crews, and strict lab testing of B25–B40 concrete and A500C rebar.',
-      stats: {
-        val1: '46+',
-        lbl1: 'Completed structural phases & buildings nationwide',
-        val2: '99.4%',
-        lbl2: 'On-schedule contractual delivery rate',
-        val3: '240+',
-        lbl3: 'In-house structural engineers & site specialists',
-      },
-      partnersEyebrow: 'compliance & technology partners',
+      name: 'Enver Invest LLC',
+      description: 'We start with your drawings and site conditions. Together we agree on the work, materials and installation schedule.',
+      region: 'Registered region',
+      location: 'Narpay district, Samarkand region',
+      tin: 'TIN',
+      director: 'Director',
+      date: 'Registration date',
+      code: 'Activity code'
     },
-    servicesDark: {
-      eyebrow: 'from design to delivery',
-      headline: 'COMPREHENSIVE CONTRACTING SOLUTIONS FOR EVERY PROJECT',
-      allBtn: 'Estimate Scope',
-      cards: [
-        {
-          id: 'gen',
-          num: '01',
-          title: 'GENERAL CONTRACTING',
-          shortDesc:
-            'End-to-end site management, subcontractor orchestration, procurement logistics, and state commissioning.',
-          scope: ['Excavation & deep piling', 'Multi-trade site coordination', 'As-built dossiers & regulatory handover'],
-          metricLabel: 'Schedule adherence',
-          metricValue: '100% Milestone',
-          image: './images/hero-excavator.jpg',
-        },
-        {
-          id: 'mono',
-          num: '02',
-          title: 'MONOLITHIC & STRUCTURAL',
-          shortDesc:
-            'High-precision reinforced concrete frames engineered for seismic resilience up to 9 points on the MSK-64 scale.',
-          scope: ['Owned modular formwork systems', 'Certified B25–B40 concrete', 'Ultrasonic joint inspection'],
-          metricLabel: 'Pouring pace',
-          metricValue: 'up to 3 floors / mo',
-          image: './images/project-residence.jpg',
-        },
-        {
-          id: 'bim',
-          num: '03',
-          title: 'DESIGN & BIM ENGINEERING',
-          shortDesc:
-            'Full architectural/structural coordination in 3D BIM before mobilization — eliminating clashes and budget overruns.',
-          scope: ['Revit / Navisworks clash detection', 'Up to 12% rebar optimization', 'Verified Bill of Quantities (BOQ)'],
-          metricLabel: 'BOQ accuracy',
-          metricValue: '±1.8%',
-          image: './images/hero-engineer.jpg',
-        },
-        {
-          id: 'ind',
-          num: '04',
-          title: 'COMMERCIAL & INDUSTRIAL',
-          shortDesc:
-            'Turnkey delivery of business centers, manufacturing plants, and Class-A steel-frame logistics terminals.',
-          scope: ['Long-span trusses & insulated cladding', 'Heavy-duty laser-screed topping floors', 'Full HVAC, electrical & MEP networks'],
-          metricLabel: 'Clear span',
-          metricValue: 'up to 36 m',
-          image: './images/steel-frame.jpg',
-        },
-      ],
-    },
-    servicesMatrix: {
-      eyebrow: 'contractor specialization',
-      headline: 'CORE CONSTRUCTION PRODUCTION CAPABILITIES',
-      actionLabel: 'Request Proposal',
+    services: {
+      headline: 'What are you building?',
+      action: 'Discuss this work',
       rows: [
         {
-          num: '01',
-          title: 'TURNKEY RESIDENTIAL COMPLEXES',
-          desc: 'Multi-storey residential developments from deep excavation and underground parking through ventilated facades and landscaping.',
-          tag: 'B2C / B2B Development',
-          image: './images/project-residence.jpg',
+          title: 'Site and foundations',
+          desc: 'Review the drawings to plan excavation, foundation type and materials.',
+          image: './images/hero-excavator.jpg'
         },
         {
-          num: '02',
-          title: 'BUSINESS CENTERS & PLAZAS',
-          desc: 'Modern corporate headquarters and mixed-use commercial spaces featuring curtain-wall glazing and architectural panels.',
-          tag: 'Commercial Architecture',
-          image: './images/project-plaza.jpg',
+          title: 'Concrete frames',
+          desc: 'Calculate the formwork, reinforcement and concrete for columns, walls and slabs.',
+          image: './images/project-residence.jpg'
         },
         {
-          num: '03',
-          title: 'LOGISTICS & INDUSTRIAL PLANTS',
-          desc: 'Rapid-erection steel-frame warehouses, distribution hubs, and high-load production facilities engineered to spec.',
-          tag: 'Industrial Contracting',
-          image: './images/steel-frame.jpg',
+          title: 'Steel structures',
+          desc: 'Plan the assembly sequence for supports, beams and roof structures.',
+          image: './images/steel-frame.jpg'
         },
         {
-          num: '04',
-          title: 'FACADES, ROOFING & RETROFIT',
-          desc: 'Structural strengthening, MEP backbone upgrades, ventilated aluminum facades, and EPDM/PVC membrane roofing.',
-          tag: 'Capital Engineering',
-          image: './images/modern-facade.jpg',
-        },
-      ],
+          title: 'Façade and finishes',
+          desc: 'Choose glazing, cladding and finishes to match the building’s purpose and budget.',
+          image: './images/modern-facade.jpg'
+        }
+      ]
     },
     projects: {
-      eyebrow: 'active portfolio',
-      headline: 'PROJECT SHOWCASE & FLOOR PROGRESS TRACKER',
-      subtitle:
-        'Horizontal floor strata on each card indicate live structural frame completion. Select any development to inspect its full engineering passport.',
+      sample: 'Example',
+      eyebrow: 'Projects',
+      headline: 'Building types',
+      subtitle: 'Compare floor areas, storeys and construction stages. These illustrative examples do not represent completed Enver Invest contracts.',
       filters: {
         all: 'All Projects',
         residential: 'Residential',
@@ -1535,8 +968,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER RESIDENCE',
           location: 'Tashkent, Mirzo-Ulugbek District',
-          status: 'Under Construction',
-          statusTone: 'orange',
           year: '2027',
           floorsBuilt: 14,
           floorsTotal: 16,
@@ -1565,8 +996,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'commercial',
           title: 'ENVER PLAZA',
           location: 'Samarkand, Central Business District',
-          status: 'Completed & Commissioned',
-          statusTone: 'emerald',
           year: '2025',
           floorsBuilt: 12,
           floorsTotal: 12,
@@ -1595,8 +1024,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER PARK',
           location: 'Tashkent Region, Kibray District',
-          status: 'Frame Active · Sales Open',
-          statusTone: 'orange',
           year: '2028',
           floorsBuilt: 5,
           floorsTotal: 10,
@@ -1625,8 +1052,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'residential',
           title: 'ENVER HILLS',
           location: 'Tashkent Region, Bostanlyk Foothills',
-          status: 'Substructure · New Project',
-          statusTone: 'navy',
           year: '2029',
           floorsBuilt: 2,
           floorsTotal: 8,
@@ -1655,8 +1080,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'industrial',
           title: 'SERGELI LOGISTICS HUB',
           location: 'Tashkent, Sergeli Industrial Zone',
-          status: 'Completed & Commissioned',
-          statusTone: 'emerald',
           year: '2025',
           floorsBuilt: 4,
           floorsTotal: 4,
@@ -1685,8 +1108,6 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           category: 'commercial',
           title: 'AXIS CORPORATE PAVILION',
           location: 'Tashkent, Shaykhantakhur District',
-          status: 'Completed & Commissioned',
-          statusTone: 'emerald',
           year: '2024',
           floorsBuilt: 7,
           floorsTotal: 7,
@@ -1711,79 +1132,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
         },
       ],
     },
-    pillars: {
-      eyebrow: 'why clients choose enver',
-      headline: 'TRUST IN CONSTRUCTION BEGINS WITH MEASURABLE SPECIFICS',
-      subtitle:
-        'No vague assurances — only engineering protocols, open site inspections, and binding contractual guarantees.',
-      tabs: [
-        {
-          id: 'deadlines',
-          num: '01',
-          tabLabel: 'Fixed Deadlines',
-          headline: 'COMPLETION DATES LOCKED BY BINDING SCHEDULE',
-          description:
-            'Every milestone and final handover date is written into the master construction schedule with direct contractor accountability.',
-          bullets: [
-            'Weekly visual progress reports synced against BIM milestones',
-            'Owned tower cranes and modular formwork eliminating rental delays',
-            'Parallel execution of structural concrete and MEP rough-in',
-          ],
-          metric: '99.4%',
-          metricLabel: 'on-time milestone rate',
-        },
-        {
-          id: 'quality',
-          num: '02',
-          tabLabel: 'Lab Quality Control',
-          headline: 'CERTIFIED MATERIALS & INDEPENDENT LAB TESTING',
-          description:
-            'Every ready-mix truck and steel delivery undergoes incoming verification. Clients can inspect the active site and lab reports anytime.',
-          bullets: [
-            '7-day and 28-day concrete cube crush tests in accredited labs',
-            'Ultrasonic & cover-meter verification of rebar placement',
-            'Complete hidden-work sign-off certificates prior to pours',
-          ],
-          metric: 'B25–B40',
-          metricLabel: 'lab-verified concrete',
-        },
-        {
-          id: 'payment',
-          num: '03',
-          tabLabel: 'Transparent Terms',
-          headline: 'OPEN-BOOK BOQ PRICING WITH ZERO HIDDEN MARKUPS',
-          description:
-            'We present the full Bill of Quantities upfront, align staged payment milestones, and outline installment options transparently.',
-          bullets: [
-            'Milestone invoicing strictly tied to signed completion acts',
-            'Flexible staged financing and installment structures',
-            'Direct mill & batching-plant procurement locking material rates',
-          ],
-          metric: '0%',
-          metricLabel: 'hidden fees beyond BOQ',
-        },
-        {
-          id: 'safety',
-          num: '04',
-          tabLabel: 'Seismic & HSE',
-          headline: 'ENGINEERING SAFETY TO SHNK & ISO STANDARDS',
-          description:
-            'Building in an active seismic zone demands rigorous detailing at beam-column joints, anchorage zones, and welded connections.',
-          bullets: [
-            'Structural safety margins engineered for 9-point MSK-64 earthquakes',
-            'Daily on-site HSE briefings and certified fall-arrest systems',
-            '60-month structural warranty following state commissioning',
-          ],
-          metric: '9 PT',
-          metricLabel: 'seismic resilience rating',
-        },
-      ],
-    },
     calculator: {
-      eyebrow: 'engineering estimator',
-      headline: 'PRELIMINARY TIMELINE & VOLUME CALCULATOR',
-      subtitle:
-        'Configure your building parameters to estimate construction duration, concrete volume, and transfer the specification directly into our tender desk.',
+      eyebrow: 'Cost calculator',
+      headline: 'Estimate your build',
+      subtitle: 'Select the building type and floor area to estimate cost and duration using example rates.',
       typeLabel: 'Building Type',
       types: [
         {
@@ -1837,140 +1189,46 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       estCrews: 'Site Crew Allocation',
       crewsUnit: 'specialists',
       estBudget: 'Indicative Budget (Shell & MEP)',
-      disclaimer:
-        'Figures are indicative engineering estimates. A binding BOQ and schedule are delivered within 48 hours after reviewing architectural/structural drawings.',
-      applyBtn: 'Attach Estimate to Request',
-    },
-    featuresSticky: {
-      eyebrow: 'reliable partner on site',
-      headline: 'WHY DEVELOPERS & INVESTORS TRUST OUR EXECUTION',
-      subtitle:
-        'Every project receives a dedicated project director and transparent milestone tracking.',
-      items: [
-        {
-          id: 'f1',
-          num: '01',
-          title: 'OWNED MACHINERY & FORMWORK',
-          desc: 'Zero dependency on third-party equipment shortages: excavators, concrete pumps, and modular formwork are company-owned.',
-        },
-        {
-          id: 'f2',
-          num: '02',
-          title: 'OPEN ACCESS TO SITE & DATA',
-          desc: 'Clients inspect real progress both via weekly digital dashboards and through scheduled walk-throughs with our chief engineer.',
-        },
-        {
-          id: 'f3',
-          num: '03',
-          title: 'LOCKED PROCUREMENT & BUDGETS',
-          desc: 'Direct contracts with cement plants, steel mills, and facade fabricators protect project cashflow from seasonal spikes.',
-        },
-        {
-          id: 'f4',
-          num: '04',
-          title: '60-MONTH STRUCTURAL WARRANTY',
-          desc: 'We hand over complete executive drawings, hidden-work logs, and stand behind every structure with a 5-year warranty.',
-        },
-      ],
+      disclaimer: 'For planning only. Final costs and timing depend on the project drawings.',
+      applyBtn: 'Add estimate to message',
     },
     faq: {
-      eyebrow: 'frequently asked questions',
-      headline: 'YOUR PROJECT, OUR PRIORITY',
+      headline: 'Common questions',
       items: [
         {
           id: 'q1',
-          q: 'What minimum project scale and regions do you contract in?',
-          a: 'We take on general contracting and structural packages starting from 1,500 m² in Tashkent, Tashkent Region, Samarkand, and major industrial zones across Uzbekistan.',
+          q: 'What do I need for an estimate?',
+          a: 'Tell us the location, area and number of floors. Include drawings if available.'
         },
         {
           id: 'q2',
-          q: 'How are deadlines and contract pricing locked in?',
-          a: 'Before signing, our PTO department audits your drawings and produces a line-by-line Bill of Quantities (BOQ). Unit rates and milestone dates become binding appendices to the contract.',
+          q: 'How is the timeline set?',
+          a: 'The schedule depends on the scope, material deliveries and site readiness.'
         },
         {
           id: 'q3',
-          q: 'Can clients verify concrete and rebar quality during construction?',
-          a: 'Yes. Test cubes are cast from every batch for 7-day and 28-day compression testing, and all reinforcement and waterproofing stages are signed off with photo logs before pouring.',
+          q: 'Can we discuss sites in other regions?',
+          a: 'Call with the district and scope of work so we can check availability.'
         },
         {
           id: 'q4',
-          q: 'Do you build from existing drawings or offer Design & Build?',
-          a: 'Both models are available: pure general contracting based on your AR/KR drawings, or turnkey Design & Build covering concept, structural engineering, state expertise, and full construction.',
-        },
-      ],
-    },
-    team: {
-      eyebrow: 'leadership & engineering',
-      headline: 'STRONG FOUNDATIONS. PROVEN TEAM.',
-      members: [
-        {
-          id: 't1',
-          name: 'RUSTAM KARIMOV',
-          role: 'Chief Structural Engineer',
-          exp: '16 years in monolithic high-rise builds',
-          bio: 'Directed structural delivery of 150,000+ m² of residential and commercial complexes across Tashkent and Samarkand.',
-          image: './images/hero-engineer.jpg',
-        },
-        {
-          id: 't2',
-          name: 'TIMUR & MADINA AZIMOV',
-          role: 'PTO & BIM Coordination Lead',
-          exp: 'BOQ Estimation, QC & Schedule Control',
-          bio: 'Oversee 3D BIM clash audits, precise material takeoffs, and accredited laboratory sign-offs at every structural milestone.',
-          image: './images/bim-team.jpg',
-        },
-      ],
-    },
-    ctaBanner: {
-      headline: 'READY TO BUILD ON TIME AND ON BUDGET?',
-      subtext:
-        'Share your drawings or brief — our chief estimator will prepare a preliminary schedule and BOQ within 48 hours.',
-      btn: 'Get in Touch',
+          q: 'How can I get in touch?',
+          a: 'Use the number below to call or prepare a text message about your project.'
+        }
+      ]
     },
     contact: {
-      eyebrow: 'tender & consultation desk',
-      headline: 'DISCUSS YOUR BUILD OR SELECT AN APARTMENT',
-      subtitle:
-        'Leave your name and phone number — our lead engineer or project manager will call back to cover timelines, BOQ estimates, or payment terms.',
-      phoneLabel: 'Phone',
-      addressLabel: 'Office',
-      addressValue: '15 Osiyo St, Mirzo-Ulugbek District, Tashkent',
-      hoursLabel: 'Working Hours',
-      hoursValue: 'Daily 09:00 – 19:00 (Sun by appointment)',
-      emailLabel: 'Tenders & RFPs',
-      formName: 'Your Name or Company',
-      formNamePh: 'e.g., Sardor / Orient Development',
-      formPhone: 'Phone Number',
-      formType: 'Inquiry Type',
-      formNote: 'Area & Project Details',
-      formNotePh: 'Share location, approximate area (m²), or the project you are inquiring about...',
-      submitBtn: 'Submit Request',
-      successTitle: 'Request Received',
-      successBody:
-        'Thank you! The ENVER engineering desk has logged your specification and will reach out within one business day.',
-      resetBtn: 'Send Another Inquiry',
-      prefillNote: 'Calculator parameters attached',
-    },
-    footer: {
-      touchTitle: 'GET IN TOUCH',
-      companyTitle: 'NAVIGATION',
-      servicesTitle: 'CAPABILITIES',
-      companyLinks: [
-        { label: 'Projects & Floor Progress', href: '#projects' },
-        { label: 'Contracting Services', href: '#services' },
-        { label: 'About & Standards', href: '#company' },
-        { label: 'Cost Estimator', href: '#calculator' },
-        { label: 'FAQ', href: '#faq' },
-      ],
-      serviceLinks: [
-        'General Contracting',
-        'Monolithic Concrete Frames',
-        'Design & BIM Engineering',
-        'Industrial & Logistics Hubs',
-        'Facades & MEP Networks',
-      ],
-      copyright: '© 2026 ENVER. Full-Cycle Construction Contractor. All rights reserved.',
-      watermark: '©2026 ENVER',
+      headline: 'Tell us about your project',
+      subtitle: 'Call us or prepare a message with your project details to send from your phone.',
+      formName: 'Name or company',
+      formPhone: 'Phone',
+      formNote: 'Project details',
+      formNotePh: 'Location, floor area and work required',
+      prepare: 'Prepare message',
+      sms: 'Open SMS',
+      instructions: 'Copy the message or review and send it in your SMS app.',
+      copy: 'Copy',
+      copied: 'Copied'
     },
   },
 };

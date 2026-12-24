@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Check, SlidersHorizontal } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import type { LocaleDictionary } from '../data/translations';
-import { BlueprintCrosshairs, EyebrowTag, SplitButton } from './AvelonPrimitives';
+import { EyebrowTag, SplitButton } from './AvelonPrimitives';
 
 interface PillarsAndCalculatorProps {
   t: LocaleDictionary;
@@ -12,8 +12,6 @@ export function PillarsAndCalculator({
   t,
   onApplyEstimate,
 }: PillarsAndCalculatorProps) {
-  const [activeTabIdx, setActiveTabIdx] = useState(0);
-
   // Calculator state
   const [selectedTypeId, setSelectedTypeId] = useState<
     'residential' | 'commercial' | 'industrial' | 'fitout'
@@ -22,8 +20,6 @@ export function PillarsAndCalculator({
     'standard' | 'business' | 'heavy'
   >('business');
   const [areaSqm, setAreaSqm] = useState<number>(6500);
-
-  const activeTab = t.pillars.tabs[activeTabIdx] ?? t.pillars.tabs[0];
 
   const calcResult = useMemo(() => {
     const typeCfg =
@@ -53,105 +49,12 @@ export function PillarsAndCalculator({
 
   const handleApply = () => {
     const formattedBudget = `$${calcResult.minBudgetK.toLocaleString('ru-RU')}K – $${calcResult.maxBudgetK.toLocaleString('ru-RU')}K`;
-    const summary = `${calcResult.typeCfg.label} (${calcResult.classCfg.label}), ${areaSqm.toLocaleString('ru-RU')} м² | ~${calcResult.months} ${t.calculator.monthsUnit} | ~${calcResult.concreteM3.toLocaleString('ru-RU')} m³ | ${formattedBudget}`;
+    const summary = `${calcResult.typeCfg.label} (${calcResult.classCfg.label}), ${areaSqm.toLocaleString('ru-RU')} m² | ~${calcResult.months} ${t.calculator.monthsUnit} | ~${calcResult.concreteM3.toLocaleString('ru-RU')} m³ | ${formattedBudget}`;
     onApplyEstimate(summary, calcResult.typeCfg.label);
   };
 
   return (
     <>
-      {/* PART A: Avelon Concept 02 Dark Navy Interactive Tabs */}
-      <section className="relative bg-[#081826] text-white blueprint-grid-dark py-16 sm:py-24 border-b border-white/10">
-        <BlueprintCrosshairs dark />
-
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="max-w-3xl mb-10 sm:mb-12">
-            <EyebrowTag text={t.pillars.eyebrow} light />
-            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl lg:text-[44px] leading-[1.02] tracking-[-0.02em] mb-3">
-              {t.pillars.headline}
-            </h2>
-            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-              {t.pillars.subtitle}
-            </p>
-          </div>
-
-          {/* 4-Column Sharp Tab Bar */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/15 mb-8">
-            {t.pillars.tabs.map((tab, idx) => {
-              const active = idx === activeTabIdx;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTabIdx(idx)}
-                  className={`p-5 sm:p-6 text-left border-b lg:border-b-0 border-r border-white/15 last:border-r-0 transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#FF550D] text-white'
-                      : 'bg-[#0C2133]/75 text-white/75 hover:bg-[#0C2133] hover:text-white'
-                  }`}
-                >
-                  <span
-                    className={`block font-mono-tech text-[11px] mb-1.5 ${
-                      active ? 'text-white/90' : 'text-[#FF550D]'
-                    }`}
-                  >
-                    // {tab.num}
-                  </span>
-                  <span className="font-display font-bold uppercase text-sm sm:text-base tracking-wide block">
-                    {tab.tabLabel}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Tab Panel Content */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] border border-white/15 overflow-hidden">
-              <img
-                src="./images/footer-crane.jpg"
-                alt="Tower cranes in construction engineering"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#06121D]/90 via-[#081826]/35 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 bg-[#081826]/90 backdrop-blur-sm border border-white/15 p-5 flex items-baseline justify-between gap-4">
-                <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#FF550D]">
-                  {activeTab.metric}
-                </div>
-                <div className="font-mono-tech text-[11px] uppercase tracking-wider text-white/80 text-right">
-                  {activeTab.metricLabel}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 bg-[#0C2133]/90 border border-white/15 p-7 sm:p-10 flex flex-col justify-between">
-              <div className="space-y-5">
-                <span className="font-mono-tech text-xs text-[#FF550D] uppercase tracking-widest block">
-                  REGULATION {activeTab.num}
-                </span>
-                <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl leading-[1.06] tracking-[-0.015em]">
-                  {activeTab.headline}
-                </h3>
-                <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-                  {activeTab.description}
-                </p>
-
-                <ul className="space-y-3 pt-3 border-t border-white/10">
-                  {activeTab.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3 text-sm text-white/90">
-                      <span className="w-5 h-5 bg-[#FF550D] text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-3.5 h-3.5" />
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PART B: Hyper-Modern Interactive Engineering Cost & Timeline Calculator */}
       <section id="calculator" className="bg-white py-16 sm:py-24 border-b border-[#E4E7EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
           <div className="max-w-2xl mb-10 sm:mb-12">
@@ -221,13 +124,13 @@ export function PillarsAndCalculator({
 
               {/* Area Slider */}
               <div className="space-y-4 bg-[#081826] text-white p-6">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <span className="font-mono-tech text-xs uppercase tracking-wider text-white/75 flex items-center gap-2">
                     <SlidersHorizontal className="w-4 h-4 text-[#FF550D]" />
                     03 / {t.calculator.areaLabel}
                   </span>
                   <span className="font-display font-extrabold text-2xl sm:text-3xl text-[#FF550D]">
-                    {areaSqm.toLocaleString('ru-RU')} м²
+                    {areaSqm.toLocaleString('ru-RU')} m²
                   </span>
                 </div>
 
@@ -243,9 +146,9 @@ export function PillarsAndCalculator({
                 />
 
                 <div className="flex justify-between font-mono-tech text-[10px] text-white/55">
-                  <span>500 м²</span>
-                  <span>12 500 м²</span>
-                  <span>25 000 м²</span>
+                  <span>500 m²</span>
+                  <span>12 500 m²</span>
+                  <span>25 000 m²</span>
                 </div>
               </div>
             </div>
@@ -257,7 +160,6 @@ export function PillarsAndCalculator({
                   <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#FF550D]">
                     {t.calculator.resultTitle}
                   </span>
-                  <span className="font-mono-tech text-[10px] text-white/55">BOQ // DRAFT</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">

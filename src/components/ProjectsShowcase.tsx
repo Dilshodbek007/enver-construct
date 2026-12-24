@@ -29,19 +29,6 @@ export function ProjectsShowcase({
       ? t.projects.items
       : t.projects.items.filter((item) => item.category === filter);
 
-  const statusBadgeClass = (tone: ProjectItem['statusTone']) => {
-    switch (tone) {
-      case 'orange':
-        return 'bg-[#FF550D] text-white';
-      case 'emerald':
-        return 'bg-[#0D9488] text-white';
-      case 'navy':
-        return 'bg-[#081826] text-white';
-      default:
-        return 'bg-[#334155] text-white';
-    }
-  };
-
   return (
     <section id="projects" className="bg-[#F4F5F6] py-16 sm:py-24 border-b border-[#E4E7EB]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
@@ -57,14 +44,14 @@ export function ProjectsShowcase({
             </p>
           </div>
 
-          <div className="flex flex-wrap xl:flex-nowrap gap-2 shrink-0" role="tablist" aria-label="Project categories">
+          <div className="flex flex-wrap xl:flex-nowrap gap-2 shrink-0" role="group" aria-label={t.projects.headline}>
             {filterButtons.map((btn) => {
               const active = filter === btn.key;
               return (
                 <button
                   key={btn.key}
                   type="button"
-                  onClick={() => setFilter(btn.key)}
+                  aria-pressed={active} onClick={() => setFilter(btn.key)}
                   className={`px-3.5 py-2.5 text-[11px] font-display font-bold uppercase tracking-[0.08em] whitespace-nowrap border transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#081826] border-[#081826] text-white'
@@ -83,14 +70,15 @@ export function ProjectsShowcase({
           {items.map((project) => (
             <article
               key={project.id}
-              onClick={() => setSelected(project)}
+              role="button" tabIndex={0} onClick={() => setSelected(project)}
+              onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(project); } }}
               className="group bg-white border border-[#E4E7EB] border-b-2 border-b-[#FF550D] flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <div>
                 {/* Image Header */}
                 <div className="relative h-60 overflow-hidden bg-[#081826]">
                   <img
-                    src={project.image}
+                    loading="lazy" src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -98,11 +86,9 @@ export function ProjectsShowcase({
 
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                     <span
-                      className={`px-2.5 py-1 text-[10px] font-mono-tech font-semibold uppercase tracking-wider ${statusBadgeClass(
-                        project.statusTone
-                      )}`}
+                      className="bg-[#ff601c] px-2.5 py-1 text-xs font-semibold text-white"
                     >
-                      {project.status}
+                      {t.projects.sample}
                     </span>
                     <span className="bg-[#081826]/85 backdrop-blur-sm text-white px-2.5 py-1 text-[10px] font-mono-tech">
                       {project.code}
@@ -142,7 +128,7 @@ export function ProjectsShowcase({
               </div>
 
               {/* Card Specs Footer */}
-              <div className="px-6 py-4 bg-[#F4F5F6]/70 border-t border-[#E4E7EB] flex items-center justify-between gap-4">
+              <div className="px-6 py-4 bg-[#F4F5F6]/70 border-t border-[#E4E7EB] flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-5 text-xs">
                   <div>
                     <span className="block text-[10px] font-mono-tech uppercase text-[#5A626B]">

@@ -39,49 +39,6 @@
   background-size: 25% 260px;
 }
 
-.blueprint-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(11, 30, 45, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 30, 45, 0.045) 1px, transparent 1px);
-  background-size: 25% 260px;
-}
-
-/* Outline stroke typography matching Avelon Behance Slide 05 & 08 */
-.text-outline-dark {
-  color: transparent;
-  -webkit-text-stroke: 1.25px rgba(10, 13, 18, 0.16);
-}
-
-.text-outline-orange {
-  color: transparent;
-  -webkit-text-stroke: 1.25px rgba(255, 85, 13, 0.36);
-}
-
-.text-outline-white {
-  color: transparent;
-  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.18);
-}
-
-/* Continuous horizontal marquee */
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
 /* Sharp architectural range input for project estimator */
 input[type="range"].arch-slider {
   -webkit-appearance: none;
@@ -131,4 +88,80 @@ input[type="range"].arch-slider::-moz-range-thumb {
 
 .animate-fade-up {
   animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Editorial sections following the scroll sequence */
+.band { padding-block:clamp(64px,8vw,140px); }
+.night { background:#081621; color:white; }
+.duo { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(48px,8vw,140px); }
+.duo > * { min-width:0; }
+.band h2, #projects h2, #calculator h2 {
+  font-size:clamp(36px,4.4vw,80px); letter-spacing:-.045em; font-weight:650;
+  line-height:1.04; margin:22px 0 28px; text-transform:none; text-wrap:balance;
+}
+.band p { line-height:1.7; color:#52606b; max-width:560px; }
+.night p { color:#c1cdd5; }
+.company-facts { margin-top:28px; }
+.company-facts div {
+  display:flex; justify-content:space-between; gap:14px;
+  font-size:15px; padding-block:15px; border-bottom:1px solid #16293722;
+}
+.company-facts dt { color:#53606a; }
+.company-facts dd { text-align:right; font-weight:600; }
+.text-link { display:inline-flex; align-items:center; gap:14px; margin-top:24px; font-weight:600; cursor:pointer; }
+.text-link svg, .contact-phone svg, .service-row small, summary svg { color:var(--accent); }
+.text-link:hover, footer a:hover, .contact-phone:hover { color:var(--accent); }
+.portrait { position:relative; overflow:hidden; align-self:stretch; min-height:470px; border-radius:8px; }
+.portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .5s,transform .8s; }
+.hidden-image { opacity:0; transform:scale(1.08); }
+.visible-image { opacity:1; transform:scale(1); }
+.service-row { border-bottom:1px solid #ffffff35; }
+.service-row > button, .band summary {
+  display:flex; width:100%; align-items:center; gap:16px; cursor:pointer; text-align:left;
+  font-size:clamp(19px,1.66vw,32px); font-weight:550; letter-spacing:-.025em; padding-block:22px;
+}
+.service-row small { font:13px var(--font-mono); }
+.service-row > button svg,summary svg { margin-left:auto; flex-shrink:0; transition:transform .3s; }
+.service-row > div { padding:0 0 24px 32px; }
+#faq .duo { align-items:start; }
+.band details { border-bottom:1px solid #16293730; }
+.band summary { font-size:clamp(17px,1.38vw,25px); }
+.band summary::-webkit-details-marker { display:none; }
+details[open] summary svg { transform:rotate(45deg); }
+details p { padding-bottom:24px; }
+.contact-phone { display:flex; align-items:center; gap:16px; margin:34px 0 12px; font:600 clamp(25px,2.45vw,48px) var(--font-display); }
+.band label { display:block; color:#c1cdd5; font-size:14px; }
+.band form > label { margin-block:22px; }
+.band form .action { cursor:pointer; }
+.band input,.band textarea {
+  display:block; padding:16px; border-radius:5px; width:100%; background:#ffffff08;
+  border:1px solid #ffffff42; margin-top:10px; font-size:16px; color:white; outline-color:var(--accent);
+}
+footer { color:#c1cdd5; font-size:14px; border-top:1px solid #ffffff20; }
+#projects > div:first-child, #calculator > div:first-child {
+  width:min(100% - 2 * var(--gutter),1680px); max-width:none; padding-inline:0;
+}
+#projects article,#calculator .grid.border { overflow:hidden; border-radius:7px; }
+#calculator button, #projects button { border-radius:5px; }
+#projects article h3 { letter-spacing:-.03em; }
+#projects [role=dialog] h3 { overflow-wrap:anywhere; }
+@media (max-width:900px) {
+  .duo { grid-template-columns:1fr; gap:34px; }
+  .portrait { min-height:0; height:clamp(260px,56vw,410px); }
+  #services .portrait { order:2; }
+  .company-facts div { font-size:14px; }
+  #calculator .whitespace-nowrap, #projects [role=dialog] .whitespace-nowrap { white-space:normal; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .band h2, .band .portrait, .company-facts div, .service-row, .band details, #projects article, #calculator h2, #projects h2 {
+      animation:section-entry linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 65%;
+    }
+    @keyframes section-entry {
+      from { opacity:.18; translate:0 42px; }
+      to { opacity:1; translate:0 0; }
+    }
+  }
 }
