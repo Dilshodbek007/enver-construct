@@ -10,7 +10,7 @@ import { PillarsAndCalculator } from './components/PillarsAndCalculator';
 import { TrustFaqTeamContactFooter } from './components/TrustFaqTeamContactFooter';
 
 export function App() {
-  const [lang, setLang] = useState<Lang>('ru');
+  const [lang, setLang] = useState<Lang>('uz');
   const [prefillNote, setPrefillNote] = useState('');
   const [prefillType, setPrefillType] = useState('');
 
@@ -24,7 +24,7 @@ export function App() {
   const scrollToContact = () => {
     const el = document.getElementById('contact');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView();
     }
   };
 
@@ -58,7 +58,7 @@ export function App() {
       />
 
       <main className="flex-1">
-        <HeroSection t={t} onOpenQuote={scrollToContact} />
+        <HeroSection t={t} />
         <AboutBento t={t} />
         <ServicesShowcase t={t} onSelectService={handleSelectService} />
         <ProjectsShowcase
