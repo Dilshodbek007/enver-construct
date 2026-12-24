@@ -9,35 +9,13 @@ export function AvelonMark({ className = 'w-5 h-5' }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M4 27L16 5L28 27H22.2L16 15.2L9.8 27H4Z" fill="currentColor" />
-      <rect x="13" y="22" width="6" height="5" fill="currentColor" />
+      <path d="M7 2H32L27 10H2ZM7 12H28L23 20H2ZM7 22H32L27 30H2Z" fill="currentColor" />
     </svg>
   );
 }
 
-export function EyebrowTag({
-  text,
-  light = false,
-}: {
-  text: string;
-  light?: boolean;
-}) {
-  return (
-    <div className="inline-flex items-center gap-2.5 mb-4">
-      <span className="inline-flex items-center justify-center w-5 h-5 bg-[#FF550D] text-white shrink-0">
-        <svg viewBox="0 0 16 16" fill="none" className="w-3 h-3" aria-hidden="true">
-          <path d="M3 13V3L13 13V3" stroke="currentColor" strokeWidth="2.2" />
-        </svg>
-      </span>
-      <span
-        className={`text-xs font-semibold tracking-[0.06em] uppercase ${
-          light ? 'text-[#FF7E47]' : 'text-[#FF550D]'
-        }`}
-      >
-        {text}
-      </span>
-    </div>
-  );
+export function EyebrowTag({ text }: { text: string }) {
+  return <div className="kicker">{text}</div>;
 }
 
 interface SplitButtonProps {
@@ -100,18 +78,6 @@ export function SplitButton({
     <button type={type} onClick={onClick} className={baseClass}>
       {content}
     </button>
-  );
-}
-
-export function BlueprintCrosshairs({ dark = true }: { dark?: boolean }) {
-  const color = dark ? 'text-white/25' : 'text-[#081826]/20';
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <span className={`absolute top-5 left-5 font-mono-tech text-sm ${color}`}>+</span>
-      <span className={`absolute top-5 right-5 font-mono-tech text-sm ${color}`}>+</span>
-      <span className={`absolute bottom-5 left-5 font-mono-tech text-sm ${color}`}>+</span>
-      <span className={`absolute bottom-5 right-5 font-mono-tech text-sm ${color}`}>+</span>
-    </div>
   );
 }
 

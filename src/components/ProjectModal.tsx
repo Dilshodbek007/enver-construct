@@ -34,14 +34,14 @@ export function ProjectModal({
       aria-label={project.title}
     >
       <div
-        className="bg-white w-full max-w-4xl border border-[#081826] shadow-2xl overflow-hidden my-8 animate-fade-up"
+        className="bg-white w-full max-w-4xl border border-[#081826] shadow-2xl overflow-auto max-h-[90svh] my-auto animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Bar */}
         <div className="bg-[#081826] text-white px-6 py-4 flex items-center justify-between gap-4 border-b border-white/10">
           <div className="flex items-center gap-3">
             <span className="bg-[#FF550D] px-2.5 py-1 text-[10px] font-mono-tech font-bold uppercase tracking-wider">
-              {project.code}
+              {t.projects.sample} · {project.code}
             </span>
             <span className="font-mono-tech text-xs text-white/75">
               {project.concreteSpec}
