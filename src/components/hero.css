@@ -50,7 +50,7 @@ html { scroll-padding-top: var(--bar); }
 .scene {
   --fade:0; --progress:0; --rail:clamp(94px,14svh,160px);
   position:sticky; top:0; height:100svh; min-height:600px; overflow:clip;
-  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--bar) 1fr var(--rail); isolation:isolate;
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--bar) minmax(0,1fr) var(--rail); isolation:isolate;
   background:radial-gradient(ellipse at 72% 52%,#203849 0%,#0b1b29 42%,#07131c 80%);
 }
 .sky, .sky::after, .sky img { position:absolute; inset:0; width:100%; height:100%; }
@@ -65,7 +65,7 @@ html { scroll-padding-top: var(--bar); }
     linear-gradient(90deg,rgba(5,15,25,.8),rgba(6,14,22,.58) 28%,rgba(7,15,23,.08) 63%,transparent 90%),
     linear-gradient(180deg,#04121e88,transparent 27%);
 }
-.scene-body { position:relative; grid-row:2; display:flex; align-items:center; }
+.scene-body { min-height:0; min-width:0; position:relative; grid-row:2; display:flex; align-items:center; }
 .hero-copy, .chapter { position:relative; padding-block:20px; animation:enter-copy .65s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes enter-copy { from { opacity:0; transform:translateY(22px); } to {opacity:1; transform:none;} }
 .kicker { gap:15px; text-transform:uppercase; letter-spacing:.18em; font-size:clamp(11px,.87vw,15px); font-weight:600; }
@@ -167,7 +167,7 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(62px,min(6.25vw,12svh),132px
   .milestones button { align-items:center; gap:5px; padding:8px 0 13px; }
   .milestones button b { font-size:clamp(10px,1.9vw,13px); }
   .building .scene-body { display:grid; grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); }
-  .building canvas { grid-row:2; position:relative; width:100%; height:100%; min-height:0; align-self:stretch; }
+  .building canvas { grid-row:2; position:relative; width:100%; height:100%; min-height:0; align-self:stretch; contain:size; }
   .chapter { width:100%; padding:4svh 0 0; }
   .chapter h2 { font-size:min(10vw,6svh); margin:14px 0; }
   .chapter button { display:none; }
