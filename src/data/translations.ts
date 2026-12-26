@@ -1,4 +1,4 @@
-import type { FaqItem, Lang, ProjectItem } from '../types';
+import type { FaqItem, IsoCertificate, Lang, ProjectItem } from '../types';
 
 export interface LocaleDictionary {
   metaTitle: string;
@@ -21,7 +21,26 @@ export interface LocaleDictionary {
     secondaryCta: string;
     scrollHint: string;
     process: string;
+    mode3d: string;
+    modeVideo: string;
     stages: { label: string; title: string; text: string }[];
+    ai: {
+      badge: string;
+      title: string;
+      welcome: string;
+      placeholder: string;
+      send: string;
+      prompts: { label: string; query: string }[];
+      replies: {
+        timeline: string;
+        certs: string;
+        cost: string;
+        contact: string;
+        fallback: string;
+      };
+      ctaCalculator: string;
+      ctaContact: string;
+    };
   };
   about: {
     name: string;
@@ -32,6 +51,14 @@ export interface LocaleDictionary {
     director: string;
     date: string;
     code: string;
+    ratingBadge: {
+      code: string;
+      org: string;
+      title: string;
+      desc: string;
+    };
+    isoTitle: string;
+    isoItems: IsoCertificate[];
   };
   services: {
     headline: string;
@@ -103,6 +130,8 @@ export interface LocaleDictionary {
     instructions: string;
     copy: string;
     copied: string;
+    socialsLabel: string;
+    domainLabel: string;
   };
 }
 
@@ -128,6 +157,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       secondaryCta: 'Рассчитать смету',
       scrollHint: 'Листайте вниз',
       process: 'Этапы строительства',
+      mode3d: '3D-модель',
+      modeVideo: 'Видео',
       stages: [
         {
           label: 'Проект',
@@ -154,7 +185,28 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           title: 'Ключи у вас',
           text: 'Тестируем инженерные системы и благоустраиваем территорию. Вместе осматриваем здание и передаём вам документы и ключи.'
         }
-      ]
+      ],
+      ai: {
+        badge: 'ENVER AI · Ассистент',
+        title: 'AI-консультант по стройке',
+        welcome: 'Здравствуйте! Подскажу по срокам строительства, рейтингу Шаффоф Курилиш ААА, сертификатам ISO и предварительному расчёту сметы.',
+        placeholder: 'Спросите про сроки, смету или ISO...',
+        send: 'Спросить',
+        prompts: [
+          { label: 'Срок строительства', query: 'Какие сроки строительства здания?' },
+          { label: 'AAA и ISO 9001/14001/45001', query: 'Какие сертификаты и рейтинг у компании?' },
+          { label: 'Расчёт сметы', query: 'Сколько стоит построить объект?' },
+        ],
+        replies: {
+          timeline: 'Срок зависит от площади и этажности: промышленный объект от 4–9 мес., жилой или офисный комплекс 10–20 мес. Все этапы фиксируются в графике работ.',
+          certs: 'ООО «Enver Invest» (ИНН 312039275) имеет высший рейтинг надёжности «AAA» в системе «Шаффоф Курилиш», а также сертификаты ISO 9001:2015, ISO 14001:2015 и ISO 45001:2018.',
+          cost: 'Базовый расчёт можно сделать прямо на сайте в калькуляторе сметы: выберите тип здания, класс конструкций и площадь от 500 до 25 000 м².',
+          contact: 'Свяжитесь с нами по номеру +998 93 221 55 11, в Telegram (@enverinvest) или Instagram (@enverinvest.uz). Домен: enverinvest.uz.',
+          fallback: 'Мы выполняем полный цикл строительно-монтажных работ по нормативам ШНК. Откройте калькулятор ниже или напишите в Telegram @enverinvest для расчёта по чертежам.',
+        },
+        ctaCalculator: 'Открыть калькулятор',
+        ctaContact: 'Связаться',
+      },
     },
     about: {
       name: 'ООО «Enver Invest»',
@@ -164,7 +216,37 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       tin: 'ИНН',
       director: 'Руководитель',
       date: 'Дата регистрации',
-      code: 'ОКЭД'
+      code: 'ОКЭД',
+      ratingBadge: {
+        code: 'AAA',
+        org: 'SHAFFOF QURILISH',
+        title: 'Высшая категория надёжности',
+        desc: 'Подтверждённый рейтинг прозрачности, финансовой устойчивости и качества строительных работ в национальной системе.',
+      },
+      isoTitle: 'Международные стандарты ISO',
+      isoItems: [
+        {
+          code: 'ISO 9001:2015',
+          year: 'QMS',
+          title: 'Система менеджмента качества',
+          scope: 'Контроль всех этапов СМР, входная проверка бетона B25–B40 и арматуры.',
+          status: 'Действующий',
+        },
+        {
+          code: 'ISO 14001:2015',
+          year: 'EMS',
+          title: 'Экологический менеджмент',
+          scope: 'Снижение строительных отходов, шума и пыли, рациональное использование ресурсов.',
+          status: 'Действующий',
+        },
+        {
+          code: 'ISO 45001:2018',
+          year: 'OH&S',
+          title: 'Охрана труда и безопасность',
+          scope: 'Строгие регламенты HSE на высоте, страховка персонала и ежедневный инструктаж.',
+          status: 'Действующий',
+        },
+      ],
     },
     services: {
       headline: 'Что нужно построить?',
@@ -478,7 +560,9 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       sms: 'Открыть SMS',
       instructions: 'Скопируйте сообщение или проверьте и отправьте его в приложении SMS.',
       copy: 'Копировать',
-      copied: 'Скопировано'
+      copied: 'Скопировано',
+      socialsLabel: 'Мессенджеры и соцсети',
+      domainLabel: 'Официальный домен',
     },
   },
 
@@ -503,6 +587,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       secondaryCta: 'Smeta hisoblash',
       scrollHint: 'Pastga suring',
       process: 'Qurilish jarayoni',
+      mode3d: '3D-model',
+      modeVideo: 'Video',
       stages: [
         {
           label: 'Loyihalash',
@@ -529,7 +615,28 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           title: 'Kalit sizda',
           text: 'Barcha tizimlarni sinovdan o‘tkazamiz, hovlini obodonlashtiramiz. Binoni siz bilan ko‘zdan kechirib, hujjatlar va kalitlarni topshiramiz.'
         }
-      ]
+      ],
+      ai: {
+        badge: 'ENVER AI · Aqlli maslahatchi',
+        title: 'Qurilish bo‘yicha AI yordamchi',
+        welcome: 'Assalomu alaykum! Qurilish muddati, Shaffof Qurilish AAA reytingi, ISO sertifikatlari va dastlabki smeta bo‘yicha savollaringizga javob beraman.',
+        placeholder: 'Muddat, smeta yoki ISO haqida yozing...',
+        send: 'So‘rash',
+        prompts: [
+          { label: 'Qurilish muddati', query: 'Bino qurilishi qancha vaqt oladi?' },
+          { label: 'AAA va ISO 9001/14001/45001', query: 'Qanday sertifikat va reyting mavjud?' },
+          { label: 'Smeta hisobi', query: 'Qurilish narxi qancha bo‘ladi?' },
+        ],
+        replies: {
+          timeline: 'Muddat maydon va qavatlar soniga bog‘liq: sanoat binolari 4–9 oy, turar-joy va biznes markazlar 10–20 oy. Har bir bosqich jadvalda belgilanadi.',
+          certs: '«Enver Invest» MChJ (STIR 312039275) «Shaffof Qurilish» tizimida eng yuqori «AAA» ishonchlilik reytingiga hamda ISO 9001:2015, ISO 14001:2015 va ISO 45001:2018 sertifikatlariga ega.',
+          cost: 'Saytimizdagi Smeta kalkulyatori orqali bino turi, toifasi va 500 dan 25 000 m² gacha maydon bo‘yicha darhol dastlabki hisob chiqarishingiz mumkin.',
+          contact: '+998 93 221 55 11 raqami, Telegram (@enverinvest) yoki Instagram (@enverinvest.uz) orqali bog‘laning. Domen: enverinvest.uz.',
+          fallback: 'Biz SHNQ me’yorlari asosida to‘liq qurilish-montaj ishlarini bajaramiz. Aniq smeta uchun kalkulyatordan foydalaning yoki Telegram @enverinvest ga yozing.',
+        },
+        ctaCalculator: 'Kalkulyatorga o‘tish',
+        ctaContact: 'Bog‘lanish',
+      },
     },
     about: {
       name: '«Enver Invest» MChJ',
@@ -539,7 +646,37 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       tin: 'STIR',
       director: 'Rahbar',
       date: 'Ro‘yxatdan o‘tgan sana',
-      code: 'IFUT'
+      code: 'IFUT',
+      ratingBadge: {
+        code: 'AAA',
+        org: 'SHAFFOF QURILISH',
+        title: 'Eng yuqori ishonchlilik toifasi',
+        desc: 'Milliy reyting tizimida shaffoflik, moliyaviy barqarorlik va qurilish-montaj sifati bo‘yicha tasdiqlangan eng yuqori daraja.',
+      },
+      isoTitle: 'Xalqaro ISO sertifikatlari',
+      isoItems: [
+        {
+          code: 'ISO 9001:2015',
+          year: 'QMS',
+          title: 'Sifat menejmenti tizimi',
+          scope: 'Barcha qurilish bosqichlari nazorati, B25–B40 beton va armatura kirish tekshiruvi.',
+          status: 'Amalda',
+        },
+        {
+          code: 'ISO 14001:2015',
+          year: 'EMS',
+          title: 'Ekologik menejment tizimi',
+          scope: 'Qurilish chiqindilari, chang va shovqinni kamaytirish, resurslardan oqilona foydalanish.',
+          status: 'Amalda',
+        },
+        {
+          code: 'ISO 45001:2018',
+          year: 'OH&S',
+          title: 'Mehnat muhofazasi va xavfsizlik',
+          scope: 'Balandlikdagi ishlar uchun qat’iy HSE qoidalari, sug‘urta va kundalik yo‘riqnoma.',
+          status: 'Amalda',
+        },
+      ],
     },
     services: {
       headline: 'Qaysi ishlar kerak?',
@@ -853,7 +990,9 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       sms: 'SMS ochish',
       instructions: 'Xabarni nusxalang yoki SMS ilovasida tekshirib, yuboring.',
       copy: 'Nusxalash',
-      copied: 'Nusxalandi'
+      copied: 'Nusxalandi',
+      socialsLabel: 'Messenjer va ijtimoiy tarmoqlar',
+      domainLabel: 'Rasmiy domen',
     },
   },
 
@@ -878,6 +1017,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       secondaryCta: 'Estimate costs',
       scrollHint: 'Scroll down',
       process: 'Construction process',
+      mode3d: '3D Model',
+      modeVideo: 'Video',
       stages: [
         {
           label: 'Design',
@@ -904,7 +1045,28 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           title: 'Keys in hand',
           text: 'We test the systems, landscape the grounds and walk you through the finished building before handing over the documents and keys.'
         }
-      ]
+      ],
+      ai: {
+        badge: 'ENVER AI · Smart Concierge',
+        title: 'AI Construction Assistant',
+        welcome: 'Hello! Ask me about construction timelines, our Shaffof Qurilish AAA rating, ISO certificates, or preliminary cost estimates.',
+        placeholder: 'Ask about timeline, cost, or ISO...',
+        send: 'Ask',
+        prompts: [
+          { label: 'Build timeline', query: 'How long does construction take?' },
+          { label: 'AAA & ISO 9001/14001/45001', query: 'What certificates and rating do you have?' },
+          { label: 'Cost estimate', query: 'How much does a project cost?' },
+        ],
+        replies: {
+          timeline: 'Timelines depend on floor area and storeys: industrial facilities take 4–9 months, residential and business complexes 10–20 months under a binding schedule.',
+          certs: 'Enver Invest LLC (TIN 312039275) holds the top "AAA" reliability rating in Shaffof Qurilish alongside ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications.',
+          cost: 'Use the interactive Cost Calculator below to choose building type, structural class, and area (500–25,000 m²) for an instant draft estimate.',
+          contact: 'Call +998 93 221 55 11, message Telegram (@enverinvest), or visit Instagram (@enverinvest.uz). Domain: enverinvest.uz.',
+          fallback: 'We deliver full-cycle construction works to SHNK standards. Use our cost estimator below or contact @enverinvest on Telegram for a drawing-based quote.',
+        },
+        ctaCalculator: 'Open calculator',
+        ctaContact: 'Contact us',
+      },
     },
     about: {
       name: 'Enver Invest LLC',
@@ -914,7 +1076,37 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       tin: 'TIN',
       director: 'Director',
       date: 'Registration date',
-      code: 'Activity code'
+      code: 'Activity code',
+      ratingBadge: {
+        code: 'AAA',
+        org: 'SHAFFOF QURILISH',
+        title: 'Highest Reliability Category',
+        desc: 'Top-tier verified rating for transparency, financial stability, and construction quality in the national contractor registry.',
+      },
+      isoTitle: 'International ISO Certifications',
+      isoItems: [
+        {
+          code: 'ISO 9001:2015',
+          year: 'QMS',
+          title: 'Quality Management System',
+          scope: 'Stage-by-stage QA/QC supervision, incoming lab testing of B25–B40 concrete and rebar.',
+          status: 'Active',
+        },
+        {
+          code: 'ISO 14001:2015',
+          year: 'EMS',
+          title: 'Environmental Management',
+          scope: 'Construction waste reduction, dust and noise mitigation, and resource efficiency.',
+          status: 'Active',
+        },
+        {
+          code: 'ISO 45001:2018',
+          year: 'OH&S',
+          title: 'Occupational Health & Safety',
+          scope: 'Strict working-at-height HSE standards, personnel insurance, and daily site briefings.',
+          status: 'Active',
+        },
+      ],
     },
     services: {
       headline: 'What are you building?',
@@ -1228,7 +1420,9 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       sms: 'Open SMS',
       instructions: 'Copy the message or review and send it in your SMS app.',
       copy: 'Copy',
-      copied: 'Copied'
+      copied: 'Copied',
+      socialsLabel: 'Social & Messaging',
+      domainLabel: 'Official Domain',
     },
   },
 };

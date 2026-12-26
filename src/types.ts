@@ -20,6 +20,14 @@ export interface ProjectItem {
   stages: { name: string; pct: number }[];
 }
 
+export interface IsoCertificate {
+  code: string;
+  year: string;
+  title: string;
+  scope: string;
+  status: string;
+}
+
 export interface FaqItem {
   id: string;
   q: string;

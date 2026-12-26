@@ -1,49 +1,71 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Calculator } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Box, Calculator, Film } from 'lucide-react';
 import type { LocaleDictionary } from '../data/translations';
-import { drawSite } from './construction';
+import { Building3DScene } from './Building3DScene';
+import { HeroAiConcierge } from './HeroAiConcierge';
 import './hero.css';
 
 const motionQuery = '(prefers-reduced-motion: reduce)';
-const number = (n:number) => String(n).padStart(2, '0');
+const number = (n: number) => String(n).padStart(2, '0');
 const targets = [0, 1, 2, 3.15, 4.18, 5];
 const lastStep = 5.32;
+
+function KineticLine({ text, offset = 0 }: { text: string; offset?: number }) {
+  return (
+    <span className="kinetic-line">
+      {Array.from(text).map((ch, idx) => (
+        <span
+          key={idx}
+          className={ch === ' ' ? 'kinetic-space' : 'kinetic-char'}
+          style={{ '--char-i': offset + idx } as CSSProperties}
+        >
+          {ch === ' ' ? '\u00A0' : ch}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export function HeroSection({ t }: { t: LocaleDictionary }) {
   const { hero } = t;
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const model = useRef<HTMLCanvasElement>(null);
+  const stepRef = useRef<number>(0);
   const [active, setActive] = useState(0);
   const [manual, setManual] = useState(false);
+  const [stageMode, setStageMode] = useState<'3d' | 'video'>('3d');
 
   useEffect(() => {
     const section = track.current!;
     const panel = stage.current!;
-    const canvas = model.current!;
     const motion = window.matchMedia(motionQuery);
     let frameId = 0;
     let previous = -1;
+
     function update() {
       frameId = 0;
       if (motion.matches) return;
       const distance = Math.max(1, section.offsetHeight - panel.offsetHeight);
-      const p = Math.max(0, Math.min(lastStep, -section.getBoundingClientRect().top * lastStep / distance));
+      const p = Math.max(
+        0,
+        Math.min(lastStep, (-section.getBoundingClientRect().top * lastStep) / distance)
+      );
       if (previous === p) return;
       previous = p;
-      const intro = Math.min(1,p*1.8);
+      stepRef.current = p;
+      const intro = Math.min(1, p * 1.8);
       panel.style.setProperty('--fade', String(intro));
-      panel.style.setProperty('--progress', String(Math.min(1,p/5)));
-      setActive(p < .32 ? 0 : p < 1.22 ? 1 : p < 2.08 ? 2 : p < 3.23 ? 3 : p < 4.28 ? 4 : 5);
-      if (p > 0) drawSite(canvas,p);
+      panel.style.setProperty('--progress', String(Math.min(1, p / 5)));
+      setActive(
+        p < 0.32 ? 0 : p < 1.22 ? 1 : p < 2.08 ? 2 : p < 3.23 ? 3 : p < 4.28 ? 4 : 5
+      );
     }
+
     function schedule() {
       if (!frameId) frameId = requestAnimationFrame(update);
     }
+
     function resize() {
-      const ratio = Math.min(2,window.devicePixelRatio);
-      canvas.width = Math.round(canvas.clientWidth * ratio);
-      canvas.height = Math.round(canvas.clientHeight * ratio);
       previous = -1;
       if (motion.matches) {
         setManual(true);
@@ -54,34 +76,33 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
         schedule();
       }
     }
+
     function home(e: MouseEvent) {
-      if (motion.matches && e.target instanceof Element && e.target.closest('a[href="#home"]')) setActive(0);
+      if (
+        motion.matches &&
+        e.target instanceof Element &&
+        e.target.closest('a[href="#home"]')
+      ) {
+        setActive(0);
+        stepRef.current = 0;
+      }
     }
+
     document.addEventListener('click', home);
     const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
     observer.observe(section);
     resize();
-    window.addEventListener('scroll',schedule,{passive:true});
-    motion.addEventListener('change',resize);
+    window.addEventListener('scroll', schedule, { passive: true });
+    motion.addEventListener('change', resize);
+
     return () => {
       observer.disconnect();
-      document.removeEventListener('click',home);
-      window.removeEventListener('scroll',schedule);
-      motion.removeEventListener('change',resize);
+      document.removeEventListener('click', home);
+      window.removeEventListener('scroll', schedule);
+      motion.removeEventListener('change', resize);
       cancelAnimationFrame(frameId);
     };
   }, []);
-
-  useEffect(() => {
-    if (!manual || !model.current) return;
-    const canvas = model.current;
-    const draw = () => drawSite(canvas,targets[active]);
-    const observer = new ResizeObserver(draw);
-    observer.observe(canvas);
-    draw();
-    return () => observer.disconnect();
-  },[active,manual]);
 
   const goTo = (index: number) => {
     if (index > 5) {
@@ -90,55 +111,145 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
     }
     if (manual) {
       setActive(index);
+      stepRef.current = targets[index] ?? 0;
       return;
     }
-    const el=track.current!;
+    const el = track.current!;
     const target = targets[index];
     const top = window.scrollY + el.getBoundingClientRect().top;
-    window.scrollTo({ top: top + (el.offsetHeight-stage.current!.offsetHeight)*target/lastStep });
+    window.scrollTo({
+      top:
+        top +
+        ((el.offsetHeight - stage.current!.offsetHeight) * target) / lastStep,
+    });
   };
-  const current = hero.stages[active-1];
+
+  const current = hero.stages[active - 1];
+  const show3d = stageMode === '3d' || active > 0;
 
   return (
     <section ref={track} id="home" className="story">
-      <div className={'scene' + (active ? ' building' : '')} ref={stage}>
+      <div
+        className={
+          'scene' +
+          (active ? ' building' : '') +
+          (stageMode === 'video' && active === 0 ? ' video-focus' : '')
+        }
+        ref={stage}
+      >
+        {/* Background Video Layer (client can drop custom hero.mp4 into public/video/hero.mp4) */}
         <div className="sky">
-          <img src="./images/enver-sunset.webp" fetchPriority="high" alt=""/>
+          <video
+            className="hero-bg-video"
+            src="./video/hero.mp4"
+            poster="./images/enver-sunset.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
         </div>
+
         <div className="wrap scene-body">
-          <canvas ref={model} aria-hidden="true" />
+          <Building3DScene stepRef={stepRef} visible={show3d} />
+
           {!current ? (
             <div className="hero-copy" key="intro">
-              <div className="kicker">{hero.eyebrow}</div>
-              <h1>{hero.titleLine1}<br/>{hero.titleLine2}<span>.</span></h1>
-              <p>{hero.subtitle}</p>
-              <div className="hero-actions">
-                <a href="#projects" className="action primary">{hero.primaryCta}<ArrowUpRight size={21}/></a>
-                <a href="#calculator" className="action secondary"><Calculator size={18}/>{hero.secondaryCta}</a>
+              <div className="hero-badges">
+                <span className="hero-badge-aaa">AAA · SHAFFOF QURILISH</span>
+                <span className="hero-badge-iso">ISO 9001 · 14001 · 45001</span>
               </div>
+
+              <div className="kicker">{hero.eyebrow}</div>
+
+              <h1>
+                <KineticLine text={hero.titleLine1} offset={0} />
+                <br />
+                <KineticLine text={hero.titleLine2} offset={hero.titleLine1.length} />
+                <span className="kinetic-dot">.</span>
+              </h1>
+
+              <p>{hero.subtitle}</p>
+
+              <div className="hero-actions">
+                <a href="#projects" className="action primary">
+                  {hero.primaryCta}
+                  <ArrowUpRight size={21} />
+                </a>
+                <a href="#calculator" className="action secondary">
+                  <Calculator size={18} />
+                  {hero.secondaryCta}
+                </a>
+              </div>
+
+              <HeroAiConcierge
+                t={t}
+                onJumpToCalculator={() =>
+                  document.getElementById('calculator')?.scrollIntoView()
+                }
+                onJumpToContact={() =>
+                  document.getElementById('contact')?.scrollIntoView()
+                }
+              />
             </div>
           ) : (
             <div className="chapter" key={active}>
-              <div className="kicker">{hero.process} &nbsp; / &nbsp; {number(active)}</div>
-              <h2>{current.title}<span>.</span></h2>
+              <div className="kicker">
+                {hero.process} &nbsp; / &nbsp; {number(active)}
+              </div>
+              <h2>
+                <KineticLine text={current.title} offset={0} />
+                <span className="kinetic-dot">.</span>
+              </h2>
               <p>{current.text}</p>
-              <button onClick={() => goTo(active+1)}>
-                {hero.stages[active]?.label ?? t.nav.company}<ArrowRight size={19}/>
+              <button onClick={() => goTo(active + 1)}>
+                {hero.stages[active]?.label ?? t.nav.company}
+                <ArrowRight size={19} />
               </button>
             </div>
           )}
         </div>
+
         <div className="wrap rail">
-          <button className="scroll-cue" onClick={() => goTo(active+1)}>
-            <span><ArrowDown size={20}/></span>
-            {manual ? (hero.stages[active]?.label ?? t.nav.company) : hero.scrollHint}
-          </button>
+          <div className="flex items-center gap-4">
+            <button className="scroll-cue" onClick={() => goTo(active + 1)}>
+              <span>
+                <ArrowDown size={20} />
+              </span>
+              {manual ? (hero.stages[active]?.label ?? t.nav.company) : hero.scrollHint}
+            </button>
+
+            <div className="stage-switch" role="group" aria-label="3D or Video mode">
+              <button
+                type="button"
+                aria-pressed={stageMode === '3d'}
+                onClick={() => setStageMode('3d')}
+              >
+                <Box size={13} />
+                {hero.mode3d}
+              </button>
+              <button
+                type="button"
+                aria-pressed={stageMode === 'video'}
+                onClick={() => setStageMode('video')}
+              >
+                <Film size={13} />
+                {hero.modeVideo}
+              </button>
+            </div>
+          </div>
+
           <div className="milestones" role="group" aria-label={hero.process}>
-            {hero.stages.map(({label},i) => (
-              <button key={label} aria-current={i+1===active ? 'step' : undefined}
+            {hero.stages.map(({ label }, i) => (
+              <button
+                key={label}
+                aria-current={i + 1 === active ? 'step' : undefined}
                 className={i < Math.max(1, active) ? 'reached' : ''}
-                aria-label={label} onClick={() => goTo(i+1)}>
-                <span>{number(i+1)}</span><b>{label}</b>
+                aria-label={label}
+                onClick={() => goTo(i + 1)}
+              >
+                <span>{number(i + 1)}</span>
+                <b>{label}</b>
               </button>
             ))}
           </div>

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Globe2, Menu, Phone, X } from 'lucide-react';
 import type { Lang } from '../types';
 import type { LocaleDictionary } from '../data/translations';
-import { AvelonMark } from './AvelonPrimitives';
 
 interface HeaderProps {
   lang: Lang;
@@ -32,8 +31,9 @@ export function Header({ lang, onChangeLang, t, onQuickQuote }: HeaderProps) {
     function update() {
       setSolid(window.scrollY > 35);
       let section = 'home';
-      sections.forEach(el => {
-        if (el.getBoundingClientRect().top <= window.innerHeight * .32) section = el.id;
+      sections.forEach((el) => {
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.32)
+          section = el.id;
       });
       setCurrent(section);
     }
@@ -58,39 +58,77 @@ export function Header({ lang, onChangeLang, t, onQuickQuote }: HeaderProps) {
     <header ref={header} className={'masthead' + (solid || menu ? ' solid' : '')}>
       <div className="wrap mast-inner">
         <a href="#home" className="wordmark" onClick={() => setMenu(null)}>
-          <AvelonMark className="brand-icon" />
-          <span>ENVER<small>INVEST</small></span>
+          <img
+            src="./images/enver-logo.png"
+            alt="Enver Invest Logo"
+            className="brand-logo"
+          />
+          <span>
+            ENVER<small>INVEST</small>
+          </span>
         </a>
         <nav className={menu === 'nav' ? 'open' : ''}>
           {navLinks.map(([id, label]) => (
-            <a key={id} href={'#' + id} aria-current={current === id ? 'location' : undefined}
-              onClick={() => setMenu(null)}>{label}</a>
+            <a
+              key={id}
+              href={'#' + id}
+              aria-current={current === id ? 'location' : undefined}
+              onClick={() => setMenu(null)}
+            >
+              {label}
+            </a>
           ))}
-          <a href={'tel:' + dial} className="mobile-phone"><Phone size={16}/>{company.phone}</a>
+          <a href={'tel:' + dial} className="mobile-phone">
+            <Phone size={16} />
+            {company.phone}
+          </a>
         </nav>
         <div className="mast-actions">
           <div className="language">
-            <button aria-expanded={menu === 'lang'} aria-label={languages[lang]}
-              onClick={() => setMenu(menu === 'lang' ? null : 'lang')}>
-              <Globe2 size={17}/>{lang.toUpperCase()}<ChevronDown size={14}/>
+            <button
+              aria-expanded={menu === 'lang'}
+              aria-label={languages[lang]}
+              onClick={() => setMenu(menu === 'lang' ? null : 'lang')}
+            >
+              <Globe2 size={17} />
+              {lang.toUpperCase()}
+              <ChevronDown size={14} />
             </button>
             {menu === 'lang' && (
               <div className="languages">
-                {(Object.keys(languages) as Lang[]).map(code => (
-                  <button key={code} lang={code} aria-pressed={lang === code}
-                    onClick={() => { onChangeLang(code); setMenu(null); }}>
+                {(Object.keys(languages) as Lang[]).map((code) => (
+                  <button
+                    key={code}
+                    lang={code}
+                    aria-pressed={lang === code}
+                    onClick={() => {
+                      onChangeLang(code);
+                      setMenu(null);
+                    }}
+                  >
                     {languages[code]}
                   </button>
                 ))}
               </div>
             )}
           </div>
-          <button className="action primary" onClick={() => { setMenu(null); onQuickQuote(); }}>
-            {t.nav.cta}<ArrowUpRight size={19}/>
+          <button
+            className="action primary"
+            onClick={() => {
+              setMenu(null);
+              onQuickQuote();
+            }}
+          >
+            {t.nav.cta}
+            <ArrowUpRight size={19} />
           </button>
-          <button className="menu-toggle" aria-expanded={menu === 'nav'} aria-label={t.nav.menu}
-            onClick={() => setMenu(menu === 'nav' ? null : 'nav')}>
-            {menu === 'nav' ? <X/> : <Menu/>}
+          <button
+            className="menu-toggle"
+            aria-expanded={menu === 'nav'}
+            aria-label={t.nav.menu}
+            onClick={() => setMenu(menu === 'nav' ? null : 'nav')}
+          >
+            {menu === 'nav' ? <X /> : <Menu />}
           </button>
         </div>
       </div>
