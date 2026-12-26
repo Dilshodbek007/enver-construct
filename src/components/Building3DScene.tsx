@@ -266,18 +266,21 @@ export function Building3DScene({ stepRef, visible }: Building3DSceneProps) {
     roofGroup.position.y = 0.55 + floors * storeyH;
     root.add(roofGroup);
 
-    // 5. Animated 3D Tower Crane
+    // 5. Animated 3D Tower Crane (open lattice mast + full visible jib)
     const craneGroup = new THREE.Group();
-    craneGroup.position.set(9.6, 0, 6.2);
+    craneGroup.position.set(8.8, 0, -5.2);
     root.add(craneGroup);
 
-    const mastGeo = new THREE.BoxGeometry(0.95, 1, 0.95);
     const mastWire = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(1.05, 1, 1.05)),
-      new THREE.LineBasicMaterial({ color: 0xff8549 })
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(0.95, 1, 0.95)),
+      new THREE.LineBasicMaterial({ color: 0xff601c })
     );
-    const mastMesh = new THREE.Mesh(mastGeo, orangeSteelMat);
-    mastMesh.add(mastWire);
+    const mastDiag = new THREE.LineSegments(
+      new THREE.WireframeGeometry(new THREE.CylinderGeometry(0.55, 0.55, 1, 4, 6, true)),
+      new THREE.LineBasicMaterial({ color: 0xff8549, transparent: true, opacity: 0.78 })
+    );
+    const mastMesh = new THREE.Group();
+    mastMesh.add(mastWire, mastDiag);
     craneGroup.add(mastMesh);
 
     const jibPivot = new THREE.Group();
@@ -348,15 +351,15 @@ export function Building3DScene({ stepRef, visible }: Building3DSceneProps) {
       const finish = ramp(step, 4.05, 4.95);
       const craneVis = ramp(step, 1.0, 1.7) * (1 - ramp(step, 3.85, 4.45));
 
-      // Gentle camera orbit + mouse parallax
-      const orbit = 0.72 + Math.sin(t * 0.25) * 0.14 + rawStep * 0.16;
-      const radius = 32 - finish * 3.5;
+      // Gentle camera orbit + mouse parallax (framed so entire crane jib fits cleanly)
+      const orbit = 0.74 + Math.sin(t * 0.25) * 0.14 + rawStep * 0.16;
+      const radius = 36 - finish * 3.5;
       camera.position.set(
         Math.cos(orbit) * radius + pointerX * 2.2,
-        15.5 + frame * 3.5 - pointerY * 1.4,
+        17.5 + frame * 3.5 - pointerY * 1.4,
         Math.sin(orbit) * radius
       );
-      camera.lookAt(0, 4.5 + frame * 4.5, 0);
+      camera.lookAt(0, 5.5 + frame * 4.5, 0);
 
       // Blueprint fade & shimmer
       bpGroup.visible = foundation < 0.98;
@@ -399,11 +402,11 @@ export function Building3DScene({ stepRef, visible }: Building3DSceneProps) {
       // Crane animation
       craneGroup.visible = craneVis > 0.02;
       if (craneGroup.visible) {
-        const mastH = currentTopY + 5.5;
+        const mastH = currentTopY + 2.6;
         mastMesh.scale.y = mastH;
         mastMesh.position.y = mastH / 2;
         jibPivot.position.y = mastH;
-        jibPivot.rotation.y = 0.42 + Math.sin(t * 0.45 + step) * 0.35;
+        jibPivot.rotation.y = 0.35 + Math.sin(t * 0.45 + step) * 0.35;
         trolley.position.x = -7.5 + Math.sin(t * 0.8) * 3.8;
       }
 
