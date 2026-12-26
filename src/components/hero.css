@@ -44,37 +44,36 @@ html { scroll-padding-top: var(--bar); }
 }
 .action.primary { background:var(--accent); color:white; }
 .masthead .action { min-height:44px; padding:0 20px; gap:14px; font-size:14px; }
-.action.secondary { border:1px solid #ffffff83; background:#101a2133; backdrop-filter:blur(8px); gap:10px; color:white; }
+.action.secondary { border:1px solid #ffffff83; background:#101a2144; backdrop-filter:blur(8px); gap:10px; color:white; }
 .action:hover { transform:translateY(-2px); }
 .action.primary:hover { background:#ec4c00; }
 .action.secondary:hover { background:#ffffff29; }
 .action svg { transition:transform .25s; }
 .primary:hover svg { transform:translate(2px,-2px); }
 
-/* Hero Story & 3D/Video Stage */
+/* Hero Story & Full-Bleed Real Drone Video */
 .story { height:500svh; color:#fff; background:#081621; }
 .scene {
   --fade:0; --progress:0; --rail:clamp(90px,13svh,146px);
   position:sticky; top:0; height:100svh; min-height:620px; overflow:clip;
   display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:var(--bar) minmax(0,1fr) var(--rail); isolation:isolate;
-  background:radial-gradient(ellipse at 72% 52%,#203849 0%,#0b1b29 42%,#07131c 80%);
+  background:#07131c;
 }
 .sky, .sky::after, .sky .hero-bg-video { position:absolute; inset:0; width:100%; height:100%; }
 .sky {
-  z-index:-1; opacity:calc(1 - var(--fade) * 0.88);
-  transform:scale(calc(1 + var(--fade)*.08)); transform-origin:74% 54%;
-  transition:opacity .4s ease;
+  z-index:-1; opacity:calc(1 - var(--fade) * 0.72);
+  transform:scale(calc(1 + var(--fade)*.05)); transform-origin:center center;
+  transition:opacity .45s ease;
 }
-.scene.video-focus:not(.building) .sky { opacity: 1; }
-.sky .hero-bg-video { object-fit:cover; object-position:65% 32%; }
+.sky .hero-bg-video { object-fit:cover; object-position:center center; }
 .sky::after {
   content:''; background:
-    linear-gradient(0deg,rgba(4,12,18,.94),rgba(6,15,21,.28) 28%,transparent 52%),
-    linear-gradient(90deg,rgba(5,15,25,.88),rgba(6,14,22,.64) 36%,rgba(7,15,23,.18) 68%,transparent 94%),
-    linear-gradient(180deg,#04121e99,transparent 27%);
+    linear-gradient(0deg,rgba(5,14,22,.94),rgba(6,15,24,.36) 28%,transparent 58%),
+    linear-gradient(90deg,rgba(5,14,22,.88),rgba(6,15,24,.66) 38%,rgba(6,15,24,.22) 72%,rgba(6,15,24,.12) 100%),
+    linear-gradient(180deg,rgba(5,14,22,.72),transparent 26%);
 }
 .scene-body { min-height:0; min-width:0; position:relative; grid-row:2; display:flex; align-items:center; }
-.hero-copy, .chapter { position:relative; z-index:2; padding-block:12px; max-width:min(48vw, 660px); animation:enter-copy .65s cubic-bezier(.2,.7,.2,1) both; }
+.hero-copy, .chapter { position:relative; z-index:2; padding-block:12px; max-width:min(52vw, 660px); animation:enter-copy .65s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes enter-copy { from { opacity:0; transform:translateY(22px); } to {opacity:1; transform:none;} }
 
 /* Hero Certification & AAA Rating Pills */
@@ -96,10 +95,10 @@ html { scroll-padding-top: var(--bar); }
 }
 html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px); }
 .scene :is(h1,h2) .kinetic-dot { color:var(--accent); display:inline-block; animation:kinetic-pulse 2.2s ease-in-out infinite; }
-.scene p { max-width:min(39vw,560px); font-size:clamp(15px,1.18vw,19px); line-height:1.55; color:#f1f4f6; text-wrap:pretty; }
+.scene p { max-width:min(42vw,560px); font-size:clamp(15px,1.18vw,19px); line-height:1.55; color:#f1f4f6; text-wrap:pretty; }
 .hero-actions { gap:14px; margin-top:clamp(18px,3svh,34px); flex-wrap:wrap; }
 
-/* Kinetic Letter Animation ("Harflar animatsiyasi qimirlab turadigan") */
+/* Kinetic Letter Animation */
 .kinetic-line { display:inline-block; }
 .kinetic-char {
   display:inline-block;
@@ -122,28 +121,63 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   50% { transform:scale(1.22); opacity:0.82; }
 }
 
-/* 3D WebGL Stage Canvas — always crisp & visible in 3D mode */
-.hero-3d-canvas {
-  position:absolute; right:0; top:0; width:56%; height:100%;
-  opacity:calc(0.9 + var(--fade) * 0.1);
-  pointer-events:none;
-  transition:opacity .35s ease;
-  mask-image:radial-gradient(ellipse 92% 92% at 54% 52%,black 76%,transparent 100%);
+/* Photorealistic Scroll Stage Split */
+.stage-split {
+  width:100%; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items:center; gap:clamp(28px, 4.5vw, 72px);
 }
-.scene.video-focus:not(.building) .hero-3d-canvas {
-  opacity:0;
-}
-
-.chapter { width:44%; animation-duration:.36s; }
-.chapter h2 { font-size:clamp(44px,5vw,92px); line-height:1.02; }
-.chapter button { font-weight:600; gap:18px; margin-top:28px; border-bottom:1px solid var(--accent); padding-bottom:9px; color:white; }
+.chapter { max-width:none; width:100%; animation-duration:.36s; }
+.chapter h2 { font-size:clamp(42px,4.8vw,86px); line-height:1.02; }
+.chapter button { font-weight:600; gap:18px; margin-top:26px; border-bottom:1px solid var(--accent); padding-bottom:9px; color:white; }
 .chapter button svg { color:var(--accent); }
+
+.stage-visual { width:100%; animation:enter-copy .5s cubic-bezier(.2,.7,.2,1) both; }
+.stage-visual-frame {
+  position:relative; height:clamp(300px, 52svh, 520px); overflow:hidden;
+  border:1px solid rgba(255,255,255,.22); background:#081621;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+}
+.stage-img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transform:scale(1.08);
+  transition:opacity .55s ease, transform 5.5s ease-out;
+}
+.stage-img.is-active {
+  opacity:1; transform:scale(1.0);
+}
+.stage-visual-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(8,22,33,.25) 0%, transparent 40%, rgba(5,14,22,.92) 100%);
+}
+.stage-crosshair {
+  position:absolute; font:500 13px var(--font-mono); color:rgba(255,255,255,.5); pointer-events:none;
+}
+.stage-crosshair.tl { top:12px; left:14px; }
+.stage-crosshair.tr { top:12px; right:14px; }
+.stage-crosshair.bl { bottom:12px; left:14px; }
+.stage-crosshair.br { bottom:12px; right:14px; }
+
+.stage-hud {
+  position:absolute; left:20px; right:20px; bottom:18px;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+  border-top:1px solid rgba(255,255,255,.18); padding-top:14px;
+}
+.stage-hud-tag {
+  display:block; font:600 10px var(--font-mono); letter-spacing:.16em;
+  color:#ff601c; margin-bottom:4px;
+}
+.stage-hud-spec {
+  font:600 13px var(--font-mono); letter-spacing:.08em; color:#fff;
+}
+.stage-hud-pct {
+  font:800 32px/1 var(--font-display); color:#ff601c;
+}
 
 /* Hero AI Concierge */
 .hero-ai-box { margin-top:18px; max-width:560px; }
 .hero-ai-bar {
   display:flex; flex-direction:column; gap:8px;
-  background:rgba(8,22,33,.78); border:1px solid rgba(255,255,255,.18);
+  background:rgba(8,22,33,.82); border:1px solid rgba(255,255,255,.22);
   backdrop-filter:blur(12px); padding:10px 12px; border-radius:6px;
 }
 .hero-ai-trigger {
@@ -205,19 +239,7 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
 }
 .hero-ai-footer button:hover { color:#ff601c; }
 
-/* Stage 3D / Video toggle */
-.stage-switch {
-  display:inline-flex; border:1px solid rgba(255,255,255,.25); border-radius:4px; overflow:hidden;
-  background:rgba(8,22,33,.7);
-}
-.stage-switch button {
-  display:inline-flex; align-items:center; gap:5px; padding:6px 10px;
-  font:600 10px var(--font-mono); text-transform:uppercase; letter-spacing:.08em;
-  color:rgba(255,255,255,.72);
-}
-.stage-switch button[aria-pressed=true] { background:#ff601c; color:#fff; }
-
-.rail { grid-row:3; justify-content:space-between; gap:3vw; padding-bottom:2svh; position:relative; z-index:3; }
+.rail { grid-row:3; justify-content:space-between; gap:4vw; padding-bottom:2svh; position:relative; z-index:3; }
 .scroll-cue { flex-shrink:0; gap:13px; font-size:11px; text-transform:uppercase; font-weight:600; letter-spacing:.14em; color:white; }
 .scroll-cue span {
   display:grid; place-items:center; width:42px; height:42px;
@@ -226,7 +248,7 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
 .scroll-cue:hover span { background:var(--accent); }
 .scroll-cue svg { animation:scroll-cue 2s ease-in-out infinite; }
 @keyframes scroll-cue { 50%{ transform:translateY(4px); } }
-.milestones { flex:1; max-width:64%; display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(10px,1.2vw,20px); }
+.milestones { flex:1; max-width:72%; display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(10px,1.2vw,20px); }
 .milestones button {
   position:relative; gap:8px; padding:10px 0 14px; color:#ffffffbe; transition:color .2s;
 }
@@ -255,7 +277,7 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   .masthead nav a::after { display:none; }
   .masthead nav a[aria-current] { color:var(--accent); }
   .mast-actions { gap:20px; }
-  .hero-copy { max-width:56vw; }
+  .hero-copy { max-width:66vw; }
   .milestones { max-width:none; }
   .rail { gap:3vw; }
   .milestones button { gap:6px; }
@@ -267,7 +289,8 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   .chapter h2 { font-size:5.6vw; }
   .hero-copy { max-width:100%; }
   .scene p { max-width:100%; }
-  .hero-3d-canvas { right:-4%; opacity:0.55; }
+  .stage-split { grid-template-columns:1fr; gap:18px; }
+  .stage-visual-frame { height:clamp(200px, 34svh, 300px); }
 }
 @media (max-width:740px), (max-aspect-ratio:4/5) {
   :root { --gutter:5vw; --bar:68px; }
@@ -295,17 +318,11 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   .hero-ai-box { margin-top:12px; }
   .scroll-cue { font-size:0; gap:0; }
   .scroll-cue span { width:36px; height:36px; }
-  .stage-switch { display:none; }
   .milestones button { align-items:center; gap:5px; padding:8px 0 13px; }
   .milestones button b { font-size:clamp(10px,1.9vw,13px); }
-  .building .scene-body { display:grid; grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); }
-  .building .hero-3d-canvas { grid-row:2; position:relative; width:100%; height:100%; min-height:0; align-self:stretch; opacity:1; }
-  .chapter { width:100%; padding:3svh 0 0; }
-  .chapter h2 { font-size:min(9.5vw,5.6svh); margin:12px 0; }
+  .chapter { width:100%; padding:12px 0 0; }
+  .chapter h2 { font-size:min(9.5vw,5.4svh); margin:10px 0; }
   .chapter button { display:none; }
-  .hero-3d-canvas { top:0; width:100%; right:0; height:52%; opacity:0.5; }
-  .building .sky { opacity:0; }
-  .scene { background:radial-gradient(ellipse at 52% 63%,#203849,#07131c 78%); }
 }
 @media (max-width:600px) {
   .milestones { gap:7px; }

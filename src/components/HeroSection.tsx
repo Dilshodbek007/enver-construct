@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Box, Calculator, Film } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Calculator } from 'lucide-react';
 import type { LocaleDictionary } from '../data/translations';
-import { Building3DScene } from './Building3DScene';
 import { HeroAiConcierge } from './HeroAiConcierge';
 import './hero.css';
 
@@ -9,6 +8,14 @@ const motionQuery = '(prefers-reduced-motion: reduce)';
 const number = (n: number) => String(n).padStart(2, '0');
 const targets = [0, 1, 2, 3.15, 4.18, 5];
 const lastStep = 5.32;
+
+const STAGE_MEDIA = [
+  { image: './images/bim-team.jpg', spec: 'AR / KR · BIM 360 · SHNK', pct: 20 },
+  { image: './images/hero-excavator.jpg', spec: 'B25–B30 · W8 · GEOTEXNIKA', pct: 40 },
+  { image: './images/project-residence.jpg', spec: 'MONOLIT · A500C · 9 BALL', pct: 60 },
+  { image: './images/modern-facade.jpg', spec: 'VITRAJ · ANODLANGAN FASAD', pct: 80 },
+  { image: './images/project-plaza.jpg', spec: 'ISO 9001 · 14001 · 45001 · AAA', pct: 100 },
+];
 
 function KineticLine({ text, offset = 0 }: { text: string; offset?: number }) {
   return (
@@ -30,10 +37,8 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
   const { hero } = t;
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const stepRef = useRef<number>(0);
   const [active, setActive] = useState(0);
   const [manual, setManual] = useState(false);
-  const [stageMode, setStageMode] = useState<'3d' | 'video'>('3d');
 
   useEffect(() => {
     const section = track.current!;
@@ -52,7 +57,6 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
       );
       if (previous === p) return;
       previous = p;
-      stepRef.current = p;
       const intro = Math.min(1, p * 1.8);
       panel.style.setProperty('--fade', String(intro));
       panel.style.setProperty('--progress', String(Math.min(1, p / 5)));
@@ -84,7 +88,6 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
         e.target.closest('a[href="#home"]')
       ) {
         setActive(0);
-        stepRef.current = 0;
       }
     }
 
@@ -111,7 +114,6 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
     }
     if (manual) {
       setActive(index);
-      stepRef.current = targets[index] ?? 0;
       return;
     }
     const el = track.current!;
@@ -125,19 +127,12 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
   };
 
   const current = hero.stages[active - 1];
-  const show3d = stageMode === '3d' || active > 0;
+  const stageVisual = active > 0 ? STAGE_MEDIA[active - 1] : null;
 
   return (
     <section ref={track} id="home" className="story">
-      <div
-        className={
-          'scene' +
-          (active ? ' building' : '') +
-          (stageMode === 'video' && active === 0 ? ' video-focus' : '')
-        }
-        ref={stage}
-      >
-        {/* Background Video Layer (client can drop custom hero.mp4 into public/video/hero.mp4) */}
+      <div className={'scene' + (active ? ' building' : '')} ref={stage}>
+        {/* Real Full-Bleed Drone Construction Video (swap public/video/hero.mp4 anytime) */}
         <div className="sky">
           <video
             className="hero-bg-video"
@@ -151,8 +146,6 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
         </div>
 
         <div className="wrap scene-body">
-          <Building3DScene stepRef={stepRef} visible={show3d} />
-
           {!current ? (
             <div className="hero-copy" key="intro">
               <div className="hero-badges">
@@ -193,51 +186,67 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
               />
             </div>
           ) : (
-            <div className="chapter" key={active}>
-              <div className="kicker">
-                {hero.process} &nbsp; / &nbsp; {number(active)}
+            <div className="stage-split">
+              <div className="chapter" key={active}>
+                <div className="kicker">
+                  {hero.process} &nbsp; / &nbsp; {number(active)}
+                </div>
+                <h2>
+                  <KineticLine text={current.title} offset={0} />
+                  <span className="kinetic-dot">.</span>
+                </h2>
+                <p>{current.text}</p>
+                <button onClick={() => goTo(active + 1)}>
+                  {hero.stages[active]?.label ?? t.nav.company}
+                  <ArrowRight size={19} />
+                </button>
               </div>
-              <h2>
-                <KineticLine text={current.title} offset={0} />
-                <span className="kinetic-dot">.</span>
-              </h2>
-              <p>{current.text}</p>
-              <button onClick={() => goTo(active + 1)}>
-                {hero.stages[active]?.label ?? t.nav.company}
-                <ArrowRight size={19} />
-              </button>
+
+              {/* Photorealistic Stage Visual Frame (replaces low-poly 3D canvas) */}
+              {stageVisual && (
+                <div className="stage-visual" key={`vis-${active}`}>
+                  <div className="stage-visual-frame">
+                    {STAGE_MEDIA.map((m, idx) => (
+                      <img
+                        key={m.image}
+                        src={m.image}
+                        alt={hero.stages[idx]?.title ?? ''}
+                        className={
+                          idx === active - 1
+                            ? 'stage-img is-active'
+                            : 'stage-img'
+                        }
+                      />
+                    ))}
+                    <div className="stage-visual-overlay" />
+                    <span className="stage-crosshair tl">+</span>
+                    <span className="stage-crosshair tr">+</span>
+                    <span className="stage-crosshair bl">+</span>
+                    <span className="stage-crosshair br">+</span>
+
+                    <div className="stage-hud">
+                      <div>
+                        <span className="stage-hud-tag">
+                          STAGE {number(active)} / 05
+                        </span>
+                        <div className="stage-hud-spec">{stageVisual.spec}</div>
+                      </div>
+                      <div className="stage-hud-pct">{stageVisual.pct}%</div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
 
         <div className="wrap rail">
-          <div className="flex items-center gap-4">
-            <button className="scroll-cue" onClick={() => goTo(active + 1)}>
-              <span>
-                <ArrowDown size={20} />
-              </span>
-              {manual ? (hero.stages[active]?.label ?? t.nav.company) : hero.scrollHint}
-            </button>
-
-            <div className="stage-switch" role="group" aria-label="3D or Video mode">
-              <button
-                type="button"
-                aria-pressed={stageMode === '3d'}
-                onClick={() => setStageMode('3d')}
-              >
-                <Box size={13} />
-                {hero.mode3d}
-              </button>
-              <button
-                type="button"
-                aria-pressed={stageMode === 'video'}
-                onClick={() => setStageMode('video')}
-              >
-                <Film size={13} />
-                {hero.modeVideo}
-              </button>
-            </div>
-          </div>
+          <button className="scroll-cue" onClick={() => goTo(active + 1)}>
+            <span>
+              <ArrowDown size={20} />
+            </span>
+            {manual ? (hero.stages[active]?.label ?? t.nav.company) : hero.scrollHint}
+          </button>
 
           <div className="milestones" role="group" aria-label={hero.process}>
             {hero.stages.map(({ label }, i) => (
