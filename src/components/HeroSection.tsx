@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Calculator } from 'lucide-react';
 import type { LocaleDictionary } from '../data/translations';
 import { HeroAiConcierge } from './HeroAiConcierge';
+import { drawSite } from './construction';
 import './hero.css';
 
 const motionQuery = '(prefers-reduced-motion: reduce)';
@@ -9,12 +10,12 @@ const number = (n: number) => String(n).padStart(2, '0');
 const targets = [0, 1, 2, 3.15, 4.18, 5];
 const lastStep = 5.32;
 
-const STAGE_MEDIA = [
-  { image: './images/bim-team.jpg', spec: 'AR / KR · BIM 360 · SHNK', pct: 20 },
-  { image: './images/hero-excavator.jpg', spec: 'B25–B30 · W8 · GEOTEXNIKA', pct: 40 },
-  { image: './images/project-residence.jpg', spec: 'MONOLIT · A500C · 9 BALL', pct: 60 },
-  { image: './images/modern-facade.jpg', spec: 'VITRAJ · ANODLANGAN FASAD', pct: 80 },
-  { image: './images/project-plaza.jpg', spec: 'ISO 9001 · 14001 · 45001 · AAA', pct: 100 },
+const STAGE_DETAILS = [
+  { spec: 'AR / KR · BIM 360 · SHNK', pct: 20 },
+  { spec: 'B25–B30 · W8 · GEOTEXNIKA', pct: 40 },
+  { spec: 'MONOLIT · A500C · 9 BALL', pct: 60 },
+  { spec: 'VITRAJ · ANODLANGAN FASAD', pct: 80 },
+  { spec: 'ISO 9001 · 14001 · 45001 · AAA', pct: 100 },
 ];
 
 function KineticLine({ text, offset = 0 }: { text: string; offset?: number }) {
@@ -37,6 +38,8 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
   const { hero } = t;
   const track = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const model = useRef<HTMLCanvasElement>(null);
+  const progress = useRef(0);
   const [active, setActive] = useState(0);
   const [manual, setManual] = useState(false);
 
@@ -57,6 +60,8 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
       );
       if (previous === p) return;
       previous = p;
+      progress.current = p;
+      if (model.current) drawSite(model.current, p);
       const intro = Math.min(1, p * 1.8);
       panel.style.setProperty('--fade', String(intro));
       panel.style.setProperty('--progress', String(Math.min(1, p / 5)));
@@ -107,6 +112,26 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
     };
   }, []);
 
+  // The same canvas stays mounted while the chapter text changes.
+  const showingModel = active > 0;
+  const manualStep = manual ? targets[active] : null;
+  useLayoutEffect(() => {
+    const canvas = model.current;
+    if (!canvas) return;
+
+    const resize = () => {
+      const ratio = Math.min(2, window.devicePixelRatio);
+      canvas.width = Math.round(canvas.clientWidth * ratio);
+      canvas.height = Math.round(canvas.clientHeight * ratio);
+      drawSite(canvas, manualStep ?? progress.current);
+    };
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+    return () => observer.disconnect();
+  }, [showingModel, manualStep]);
+
   const goTo = (index: number) => {
     if (index > 5) {
       document.getElementById('company')?.scrollIntoView();
@@ -127,7 +152,7 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
   };
 
   const current = hero.stages[active - 1];
-  const stageVisual = active > 0 ? STAGE_MEDIA[active - 1] : null;
+  const stageVisual = showingModel ? STAGE_DETAILS[active - 1] : null;
 
   return (
     <section ref={track} id="home" className="story">
@@ -202,23 +227,10 @@ export function HeroSection({ t }: { t: LocaleDictionary }) {
                 </button>
               </div>
 
-              {/* Photorealistic Stage Visual Frame (replaces low-poly 3D canvas) */}
               {stageVisual && (
-                <div className="stage-visual" key={`vis-${active}`}>
+                <div className="stage-visual">
                   <div className="stage-visual-frame">
-                    {STAGE_MEDIA.map((m, idx) => (
-                      <img
-                        key={m.image}
-                        src={m.image}
-                        alt={hero.stages[idx]?.title ?? ''}
-                        className={
-                          idx === active - 1
-                            ? 'stage-img is-active'
-                            : 'stage-img'
-                        }
-                      />
-                    ))}
-                    <div className="stage-visual-overlay" />
+                    <canvas ref={model} aria-hidden="true" />
                     <span className="stage-crosshair tl">+</span>
                     <span className="stage-crosshair tr">+</span>
                     <span className="stage-crosshair bl">+</span>

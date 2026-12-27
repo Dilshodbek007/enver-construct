@@ -121,9 +121,10 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   50% { transform:scale(1.22); opacity:0.82; }
 }
 
-/* Photorealistic Scroll Stage Split */
+/* Scroll-driven construction */
 .stage-split {
-  width:100%; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+  width:100%; height:100%; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-rows:minmax(0, 1fr);
   align-items:center; gap:clamp(28px, 4.5vw, 72px);
 }
 .chapter { max-width:none; width:100%; animation-duration:.36s; }
@@ -131,23 +132,14 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
 .chapter button { font-weight:600; gap:18px; margin-top:26px; border-bottom:1px solid var(--accent); padding-bottom:9px; color:white; }
 .chapter button svg { color:var(--accent); }
 
-.stage-visual { width:100%; animation:enter-copy .5s cubic-bezier(.2,.7,.2,1) both; }
+.stage-visual { min-height:0; height:100%; max-height:780px; padding-block:1.5svh; }
 .stage-visual-frame {
-  position:relative; height:clamp(300px, 52svh, 520px); overflow:hidden;
-  border:1px solid rgba(255,255,255,.22); background:#081621;
-  box-shadow:0 30px 70px rgba(0,0,0,.55);
+  position:relative; height:100%; display:grid; grid-template-rows:minmax(0,1fr) auto;
+  border:1px solid rgba(255,255,255,.18);
+  background:radial-gradient(ellipse at 50% 44%,#203849,#07131c 78%);
 }
-.stage-img {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  opacity:0; transform:scale(1.08);
-  transition:opacity .55s ease, transform 5.5s ease-out;
-}
-.stage-img.is-active {
-  opacity:1; transform:scale(1.0);
-}
-.stage-visual-overlay {
-  position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(8,22,33,.25) 0%, transparent 40%, rgba(5,14,22,.92) 100%);
+.stage-visual canvas {
+  display:block; width:100%; height:100%; min-height:0; min-width:0; contain:size;
 }
 .stage-crosshair {
   position:absolute; font:500 13px var(--font-mono); color:rgba(255,255,255,.5); pointer-events:none;
@@ -158,7 +150,7 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
 .stage-crosshair.br { bottom:12px; right:14px; }
 
 .stage-hud {
-  position:absolute; left:20px; right:20px; bottom:18px;
+  margin:0 30px 18px;
   display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
   border-top:1px solid rgba(255,255,255,.18); padding-top:14px;
 }
@@ -289,8 +281,14 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   .chapter h2 { font-size:5.6vw; }
   .hero-copy { max-width:100%; }
   .scene p { max-width:100%; }
-  .stage-split { grid-template-columns:1fr; gap:18px; }
-  .stage-visual-frame { height:clamp(200px, 34svh, 300px); }
+}
+@media (max-width:900px) and (orientation:portrait), (max-aspect-ratio:4/5) {
+  .stage-split { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:12px; }
+  .stage-visual { padding-block:0; }
+  .stage-hud { margin:0 24px 10px; padding-top:8px; gap:8px; }
+  .stage-hud-tag { font-size:9px; }
+  .stage-hud-spec { font-size:clamp(9px,2.5vw,12px); }
+  .stage-hud-pct { font-size:24px; }
 }
 @media (max-width:740px), (max-aspect-ratio:4/5) {
   :root { --gutter:5vw; --bar:68px; }
@@ -329,6 +327,16 @@ html:not([lang=uz]) .hero-copy h1 { font-size:clamp(48px,min(5.6vw,9.8svh),108px
   .milestones button b { display:none; }
   .milestones button span { font-size:14px; }
   .rail { gap:4vw; }
+}
+@media (orientation:landscape) and (max-height:620px) {
+  .scene.building { min-height:340px; --rail:60px; }
+  .stage-split { gap:16px; }
+  .chapter h2 { font-size:min(4.2vw,8svh); margin:8px 0; }
+  .chapter button { display:none; }
+  .chapter p { font-size:13px; line-height:1.35; }
+  .stage-hud { margin:0 24px 8px; padding-top:5px; gap:6px; }
+  .stage-hud-spec, .stage-hud-tag { font-size:9px; }
+  .stage-hud-pct { font-size:20px; }
 }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

@@ -1,3 +1,4 @@
+import { company } from './company';
 import type { FaqItem, IsoCertificate, Lang, ProjectItem } from '../types';
 
 export interface LocaleDictionary {
@@ -201,8 +202,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           timeline: 'Срок зависит от площади и этажности: промышленный объект от 4–9 мес., жилой или офисный комплекс 10–20 мес. Все этапы фиксируются в графике работ.',
           certs: 'ООО «Enver Invest» (ИНН 312039275) имеет высший рейтинг надёжности «AAA» в системе «Шаффоф Курилиш», а также сертификаты ISO 9001:2015, ISO 14001:2015 и ISO 45001:2018.',
           cost: 'Базовый расчёт можно сделать прямо на сайте в калькуляторе сметы: выберите тип здания, класс конструкций и площадь от 500 до 25 000 м².',
-          contact: 'Свяжитесь с нами по номеру +998 93 221 55 11, в Telegram (@enverinvest) или Instagram (@enverinvest.uz). Домен: enverinvest.uz.',
-          fallback: 'Мы выполняем полный цикл строительно-монтажных работ по нормативам ШНК. Откройте калькулятор ниже или напишите в Telegram @enverinvest для расчёта по чертежам.',
+          contact: `Свяжитесь с нами по номеру +998 93 221 55 11, в Telegram (${company.telegramHandle}) или Instagram (${company.instagramHandle}). Домен: enverinvest.uz.`,
+          fallback: `Мы выполняем полный цикл строительно-монтажных работ по нормативам ШНК. Откройте калькулятор ниже или напишите в Telegram ${company.telegramHandle} для расчёта по чертежам.`,
         },
         ctaCalculator: 'Открыть калькулятор',
         ctaContact: 'Связаться',
@@ -631,8 +632,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           timeline: 'Muddat maydon va qavatlar soniga bog‘liq: sanoat binolari 4–9 oy, turar-joy va biznes markazlar 10–20 oy. Har bir bosqich jadvalda belgilanadi.',
           certs: '«Enver Invest» MChJ (STIR 312039275) «Shaffof Qurilish» tizimida eng yuqori «AAA» ishonchlilik reytingiga hamda ISO 9001:2015, ISO 14001:2015 va ISO 45001:2018 sertifikatlariga ega.',
           cost: 'Saytimizdagi Smeta kalkulyatori orqali bino turi, toifasi va 500 dan 25 000 m² gacha maydon bo‘yicha darhol dastlabki hisob chiqarishingiz mumkin.',
-          contact: '+998 93 221 55 11 raqami, Telegram (@enverinvest) yoki Instagram (@enverinvest.uz) orqali bog‘laning. Domen: enverinvest.uz.',
-          fallback: 'Biz SHNQ me’yorlari asosida to‘liq qurilish-montaj ishlarini bajaramiz. Aniq smeta uchun kalkulyatordan foydalaning yoki Telegram @enverinvest ga yozing.',
+          contact: `+998 93 221 55 11 raqami, Telegram (${company.telegramHandle}) yoki Instagram (${company.instagramHandle}) orqali bog‘laning. Domen: enverinvest.uz.`,
+          fallback: `Biz SHNQ me’yorlari asosida to‘liq qurilish-montaj ishlarini bajaramiz. Aniq smeta uchun kalkulyatordan foydalaning yoki Telegram ${company.telegramHandle} ga yozing.`,
         },
         ctaCalculator: 'Kalkulyatorga o‘tish',
         ctaContact: 'Bog‘lanish',
@@ -1061,8 +1062,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           timeline: 'Timelines depend on floor area and storeys: industrial facilities take 4–9 months, residential and business complexes 10–20 months under a binding schedule.',
           certs: 'Enver Invest LLC (TIN 312039275) holds the top "AAA" reliability rating in Shaffof Qurilish alongside ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications.',
           cost: 'Use the interactive Cost Calculator below to choose building type, structural class, and area (500–25,000 m²) for an instant draft estimate.',
-          contact: 'Call +998 93 221 55 11, message Telegram (@enverinvest), or visit Instagram (@enverinvest.uz). Domain: enverinvest.uz.',
-          fallback: 'We deliver full-cycle construction works to SHNK standards. Use our cost estimator below or contact @enverinvest on Telegram for a drawing-based quote.',
+          contact: `Call +998 93 221 55 11, message Telegram (${company.telegramHandle}), or visit Instagram (${company.instagramHandle}). Domain: enverinvest.uz.`,
+          fallback: `We deliver full-cycle construction works to SHNK standards. Use our cost estimator below or contact ${company.telegramHandle} on Telegram for a drawing-based quote.`,
         },
         ctaCalculator: 'Open calculator',
         ctaContact: 'Contact us',
